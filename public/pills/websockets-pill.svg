@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="42" viewBox="0 0 138 42" fill="none">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap');
+      .pill-text {
+        font-family: 'Host Grotesk Variable', 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <filter id="pill-shadow-websockets" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#18181B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="135" height="39" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#pill-shadow-websockets)"/>
+  <g transform="translate(12, 10) scale(0.9167)">
+    <!-- Official green circular WebSockets mark matching websocket.svg -->
+          <circle cx="12" cy="12" r="9.8" stroke="#3D7B0F" stroke-width="2" fill="none"/>
+          <path d="M5.2 6.8h6.2l3.1 3.1-1.6 1.6 1.6 1.6v2.6l-2.5-2.5-1.1 1.1 2.7 2.7h-2.6l-1.3-1.3-1.1 1.1-2.5-2.5V9.6h1.8v2.1l1.4 1.4 2-2-1.8-1.8H6.8L5.2 6.8Z" fill="#3D7B0F"/>
+          <path d="M15.6 8.6l2.2 2.2v4.6h-1.8v-3.8l-1.5-1.5 1.1-1.5ZM8.6 16.3l1.3-1.3 1.6 1.6h6.3l1.7 1.7h-8.7l-2.2-2Z" fill="#3D7B0F"/>
+  </g>
+  <text x="41" y="25.8" fill="#18181B" class="pill-text">WebSockets</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="161" height="42" viewBox="0 0 161 42" fill="none">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap');
+      .pill-text {
+        font-family: 'Host Grotesk Variable', 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <filter id="pill-shadow-etl-pipelines" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#18181B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="158" height="39" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#pill-shadow-etl-pipelines)"/>
+  <g transform="translate(12, 10) scale(0.9167)">
+    <!-- Gear outer silhouette matching ETI Pipeline.svg -->
+          <path d="M10.4 2h3.2l.4 2.3c.7.2 1.4.5 2 .9l2-1.3 2.3 2.3-1.3 2c.4.6.7 1.3.9 2l2.3.4v3.2l-2.3.4c-.2.7-.5 1.4-.9 2l1.3 2-2.3 2.3-2-1.3c-.6.4-1.3.7-2 .9l-.4 2.3h-3.2l-.4-2.3c-.7-.2-1.4-.5-2-.9l-2 1.3-2.3-2.3 1.3-2c-.4-.6-.7-1.3-.9-2L1.8 13.6v-3.2l2.3-.4c.2-.7.5-1.4.9-2l-1.3-2L6 3.7l2 1.3c.6-.4 1.3-.7 2-.9L10.4 2Z" stroke="#000000" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+          <!-- Inner circuit nodes and traces -->
+          <circle cx="12" cy="7.2" r="1.5" stroke="#000000" stroke-width="1.3" fill="none"/>
+          <circle cx="8.4" cy="10.2" r="1.2" stroke="#000000" stroke-width="1.3" fill="none"/>
+          <circle cx="15.6" cy="10.2" r="1.2" stroke="#000000" stroke-width="1.3" fill="none"/>
+          <path d="M12 8.7v8.8M8.4 11.4v1.7l-1.8.6v3.1M15.6 11.4v1.7l1.8.6v3.1M10.3 12.2v2.4l1.7 1.4M13.7 12.2v2.4L12 16M8.8 14.2v2l1.4 1.2v1.3M15.2 14.2v2l-1.4 1.2v1.3" stroke="#000000" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M9.1 6.3A6.5 6.5 0 0 0 6.2 15.2M14.9 6.3a6.5 6.5 0 0 1 2.9 8.9" stroke="#000000" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="41" y="25.8" fill="#18181B" class="pill-text">ETL pipelines</text>
+</svg>

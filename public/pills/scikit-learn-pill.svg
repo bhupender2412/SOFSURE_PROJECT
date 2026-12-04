@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="42" viewBox="0 0 154 42" fill="none">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap');
+      .pill-text {
+        font-family: 'Host Grotesk Variable', 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <filter id="pill-shadow-scikit-learn" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#18181B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="151" height="39" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#pill-shadow-scikit-learn)"/>
+  <g transform="translate(12, 10) scale(0.9167)">
+    <!-- Official Scikit-learn orange dual-circle mark matching scikitlearn.svg -->
+          <circle cx="4.5" cy="14.6" r="2.9" fill="#F7931E"/>
+          <circle cx="13.8" cy="11.6" r="5.9" fill="#F7931E"/>
+          <!-- Crisp 'learn' lettering across lower-right -->
+          <text x="16.4" y="15.8" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="4.2" letter-spacing="-0.1">lea</text>
+          <text x="21.4" y="15.8" text-anchor="middle" fill="#F7931E" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="4.2" letter-spacing="-0.1">rn</text>
+  </g>
+  <text x="41" y="25.8" fill="#18181B" class="pill-text">Scikit-learn</text>
+</svg>

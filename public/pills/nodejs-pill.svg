@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="42" viewBox="0 0 115 42" fill="none">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap');
+      .pill-text {
+        font-family: 'Host Grotesk Variable', 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <filter id="pill-shadow-nodejs" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#18181B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="112" height="39" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#pill-shadow-nodejs)"/>
+  <g transform="translate(12, 10) scale(0.9167)">
+    <!-- Official Node.js faceted green hexagon matching nodejs.svg -->
+          <defs>
+            <linearGradient id="node-grad-a" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="#6CC04A"/>
+              <stop offset="100%" stop-color="#44883E"/>
+            </linearGradient>
+            <linearGradient id="node-grad-b" x1="80%" y1="10%" x2="20%" y2="90%">
+              <stop offset="0%" stop-color="#3F873F"/>
+              <stop offset="100%" stop-color="#68B948"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 2.2c.4 0 .8.1 1.1.3l7.3 4.2c.7.4 1.1 1.1 1.1 1.9v8.4c0 .8-.4 1.5-1.1 1.9l-7.3 4.2c-.7.4-1.5.4-2.2 0l-7.3-4.2c-.7-.4-1.1-1.1-1.1-1.9V8.6c0-.8.4-1.5 1.1-1.9l7.3-4.2c.3-.2.7-.3 1.1-.3Z" fill="url(#node-grad-a)"/>
+          <path d="M3.1 7.2 12 22.8l8.9-5.2L12 2.2 3.1 7.2Z" fill="url(#node-grad-b)" opacity="0.55"/>
+          <path d="M20.9 7.2 12 22.8l8.9-5.2V7.2Z" fill="#377735" opacity="0.45"/>
+  </g>
+  <text x="41" y="25.8" fill="#18181B" class="pill-text">Node.js</text>
+</svg>

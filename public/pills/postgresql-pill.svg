@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="42" viewBox="0 0 138 42" fill="none">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap');
+      .pill-text {
+        font-family: 'Host Grotesk Variable', 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <filter id="pill-shadow-postgresql" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#18181B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="135" height="39" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#pill-shadow-postgresql)"/>
+  <g transform="translate(12, 10) scale(0.9167)">
+    <!-- Official PostgreSQL Slonik Elephant head matching postgresql.svg -->
+          <path d="M9.7 3.2C7.4 2.2 4.3 2.7 3.1 5c-1.3 2.5-.6 6.8 1.2 9.2 1 .9 2 1.2 2.8.8l1.6-1.7c.5.4 1.2.6 1.9.6-.4.8-1.1 1.2-2.2 1.4-.8.2-.9 1 .1 1.3 1.4.4 2.7.1 3.5-.7v3.6c0 1.4.9 2.3 2.2 2.3 1.4 0 2.4-1 2.4-2.5v-3.5c1.1.3 2.4.1 3.6-.7.9-.6.7-1.4-.2-1.3-.9.1-1.6 0-2.1-.4 1.8-2.3 3.2-6.8 2-9.5-1.1-2.4-4.2-3-6.7-2-1.1-.4-2.3-.4-3.5.3Z" fill="#336791" stroke="#000000" stroke-width="1.35" stroke-linejoin="round"/>
+          <!-- Inner white contours & tusks -->
+          <path d="M9.6 4.2c-1.8 1.6-2.3 4.8-2 7.5.2 1.4 1.1 2.4 2.4 2.5l1.1-3.3c.4-1.3.1-2.8-.9-3.1-.8-.2-1.6.1-2.3.6" stroke="#FFFFFF" stroke-width="0.95" stroke-linecap="round" fill="none"/>
+          <path d="M14.3 4c2.1 1.3 3.2 4.1 2.8 7.3-.2 1.3-.5 2.4-1.1 3.3l-1.9-3.6c-.6-1.2-.4-2.7.6-3.1.8-.3 1.6-.1 2.3.3" stroke="#FFFFFF" stroke-width="0.95" stroke-linecap="round" fill="none"/>
+          <path d="M10.1 14.3c.7-.1 1.2.4 1.2 1.2v3.9M16.1 14.4c-.7 0-1.2.5-1.2 1.3v3.7" stroke="#FFFFFF" stroke-width="0.95" stroke-linecap="round" fill="none"/>
+          <circle cx="9.6" cy="8.7" r="0.55" fill="#FFFFFF"/>
+          <circle cx="15.7" cy="8.5" r="0.55" fill="#FFFFFF"/>
+  </g>
+  <text x="41" y="25.8" fill="#18181B" class="pill-text">PostgreSQL</text>
+</svg>

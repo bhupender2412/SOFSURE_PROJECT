@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="42" viewBox="0 0 115 42" fill="none">
+  <defs>
+    <style type="text/css">
+      @import url('https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&amp;display=swap');
+      .pill-text {
+        font-family: 'Host Grotesk Variable', 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-variation-settings: 'wght' 500;
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+    <filter id="pill-shadow-fastapi" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#18181B" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="112" height="39" rx="14" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1" filter="url(#pill-shadow-fastapi)"/>
+  <g transform="translate(12, 10) scale(0.9167)">
+    <!-- Official FastAPI teal circle + crisp white lightning bolt matching fastapi.svg -->
+          <circle cx="12" cy="12" r="10.2" fill="#009688"/>
+          <path d="M11.6 5.6L6.6 18.4l9.6-7.4h-4.7l6.2-5.4h-6.1Z" fill="#FFFFFF"/>
+  </g>
+  <text x="41" y="25.8" fill="#18181B" class="pill-text">FastAPI</text>
+</svg>

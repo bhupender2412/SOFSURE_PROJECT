@@ -1,33 +1,34 @@
 import { ArrowRight } from 'lucide-react'
+import { useState } from 'react'
 import { CtaLink } from '@/components/cta-link'
 import { LogoMark } from '@/components/logo'
 import { Reveal } from '@/components/reveal'
 
 const technologies = [
-  'Python',
-  'PyTorch',
-  'React',
-  'TypeScript',
-  'PostgreSQL',
-  'FastAPI',
-  'Node.js',
-  'Agentic AI',
-  'Multi-Agent',
-  'Tool Calling',
-  'Embeddings',
-  'RAG',
-  'REST APIs',
-  'WebSockets',
-  'ETL pipelines',
-  'Cloud',
+  { name: 'Python', pill: '/pills/python-pill.svg' },
+  { name: 'PyTorch', pill: '/pills/pytorch-pill.svg' },
+  { name: 'React', pill: '/pills/react-pill.svg' },
+  { name: 'TypeScript', pill: '/pills/typescript-pill.svg' },
+  { name: 'PostgreSQL', pill: '/pills/postgresql-pill.svg' },
+  { name: 'FastAPI', pill: '/pills/fastapi-pill.svg' },
+  { name: 'Node.js', pill: '/pills/nodejs-pill.svg' },
+  { name: 'MongoDB', pill: '/pills/mongodb-pill.svg' },
+  { name: 'Scikit-learn', pill: '/pills/scikit-learn-pill.svg' },
+  { name: 'Webhooks', pill: '/pills/webhooks-pill.svg' },
+  { name: 'Embeddings', pill: '/pills/embeddings-pill.svg' },
+  { name: 'RAG', pill: '/pills/rag-pill.svg' },
+  { name: 'REST APIs', pill: '/pills/rest-apis-pill.svg' },
+  { name: 'WebSockets', pill: '/pills/websockets-pill.svg' },
+  { name: 'ETL pipelines', pill: '/pills/etl-pipelines-pill.svg' },
+  { name: 'Cloud', pill: '/pills/cloud-pill.svg' },
 ]
 
-const nodes = technologies.map((name, index) => {
+const nodes = technologies.map((tech, index) => {
   const inner = index < 6
   const angle = inner ? (index / 6) * Math.PI * 2 + 0.5 : ((index - 6) / 10) * Math.PI * 2 + 0.15
   const radius = inner ? 19 : 39
   return {
-    name,
+    ...tech,
     x: Number((50 + Math.cos(angle) * radius).toFixed(2)),
     y: Number((50 + Math.sin(angle) * radius * 0.86).toFixed(2)),
     delay: -(index % 5) * 1.3,
@@ -41,6 +42,27 @@ const rays = Array.from({ length: 48 }, (_, index) => {
     y: Number((50 + Math.sin(angle) * 80).toFixed(2)),
   }
 })
+
+function TechPillContent({ name, pill }) {
+  const [failed, setFailed] = useState(false)
+
+  if (pill && !failed) {
+    return (
+      <img
+        src={pill}
+        alt={name}
+        onError={() => setFailed(true)}
+        className="h-9 w-auto object-contain select-none"
+      />
+    )
+  }
+
+  return (
+    <span className="inline-flex items-center rounded-xl bg-card px-3.5 py-2 font-mono text-sm shadow-lg">
+      {name}
+    </span>
+  )
+}
 
 export function TechOrbit() {
   return (
@@ -103,18 +125,18 @@ export function TechOrbit() {
             <li
               key={node.name}
               style={{ left: `${node.x}%`, top: `${node.y}%`, animationDelay: `${node.delay}s` }}
-              className="animate-float absolute -translate-x-1/2 -translate-y-1/2 rounded-xl bg-card px-3.5 py-2 font-mono text-sm shadow-lg"
+              className="animate-float absolute -translate-x-1/2 -translate-y-1/2"
             >
-              {node.name}
+              <TechPillContent name={node.name} pill={node.pill} />
             </li>
           ))}
         </ul>
       </div>
 
-      <ul className="mx-auto mt-10 flex max-w-xl flex-wrap justify-center gap-2 px-6 md:hidden">
-        {technologies.map((name) => (
-          <li key={name} className="rounded-xl bg-card px-3.5 py-2 font-mono text-sm shadow">
-            {name}
+      <ul className="mx-auto mt-10 flex max-w-xl flex-wrap justify-center gap-2.5 px-6 md:hidden">
+        {technologies.map((tech) => (
+          <li key={tech.name}>
+            <TechPillContent name={tech.name} pill={tech.pill} />
           </li>
         ))}
       </ul>
