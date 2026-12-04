@@ -11,7 +11,7 @@ import { services, toneImage } from '@/lib/site'
 const metadata = {
   title: 'Services',
   description:
-    'Seven primary services: EdTech, Governance, AI Model (including Agentic AI & Agents), Logistics, Financial Solutions, Supply Chain, and Health Solutions.',
+    'Eight primary services: EdTech, Governance, AI Model (including Agentic AI & Agents), Logistics, Financial Solutions, Supply Chain, Health Solutions, and Media Tech.',
 }
 
 export default function ServicesPage() {
@@ -20,8 +20,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         label="Services"
-        title="Seven services, one way of working"
-        lede="EdTech, Governance, AI Model, Logistics, Financial Solutions, Supply Chain, and Health Solutions. Each is a dedicated area with its own depth, built on the same AI and engineering foundation."
+        title="Eight services, one way of working"
+        lede="EdTech, Governance, AI Model, Logistics, Financial Solutions, Supply Chain, Health Solutions, and Media Tech. Each is a dedicated area with its own depth, built on the same AI and engineering foundation."
       />
       <section className="mx-auto w-full max-w-6xl px-6 py-24">
         <ul className="grid gap-5 md:grid-cols-2">

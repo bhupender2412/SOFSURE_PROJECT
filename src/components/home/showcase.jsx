@@ -169,7 +169,7 @@ export function Showcase() {
       ref={sectionRef}
       id="services"
       style={{ '--showcase-runway': `${services.length * 105}svh` }}
-      className="relative min-h-[260svh] py-10 lg:min-h-[var(--showcase-runway)] lg:py-16"
+      className="relative min-h-[280svh] py-10 lg:min-h-[var(--showcase-runway)] lg:py-16"
     >
       <div className="sticky top-16 z-10 lg:top-[max(4.25rem,calc(50vh-20.5rem))]">
         <Reveal className="mx-auto w-full max-w-4xl px-6 text-center">

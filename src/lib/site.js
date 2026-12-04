@@ -6,6 +6,7 @@ export const toneImage = {
   amber: '/textures/amber.png',
   slate: '/textures/slate.png',
   crimson: '/textures/crimson.png',
+  plum: '/textures/plum.png',
 }
 
 export const toneText = {
@@ -16,6 +17,7 @@ export const toneText = {
   amber: 'text-amber',
   slate: 'text-slate',
   crimson: 'text-crimson',
+  plum: 'text-plum',
 }
 
 export const toneBg = {
@@ -26,9 +28,10 @@ export const toneBg = {
   amber: 'bg-amber',
   slate: 'bg-slate',
   crimson: 'bg-crimson',
+  plum: 'bg-plum',
 }
 
-export const tones = ['blue', 'green', 'teal', 'copper', 'amber', 'slate', 'crimson']
+export const tones = ['blue', 'green', 'teal', 'copper', 'amber', 'slate', 'crimson', 'plum']
 
 export const navLinks = [
   { label: 'About', href: '/about' },
@@ -863,6 +866,123 @@ export const services = [
       ],
     },
   },
+  {
+    slug: 'media-tech',
+    name: 'Media Tech',
+    tone: 'plum',
+    summary: 'Newspaper research, political research, media intelligence, and publishing workflows.',
+    positioning: 'Structured research, intelligence, and publishing tools built for newsrooms, analysts, and media teams.',
+    overview:
+      'Media Tech brings newspaper research, political research, cross-channel media monitoring, and editorial publishing workflows together so teams can index archives, track narratives, and publish faster with verifiable sources.',
+    audience: [
+      'Newsrooms, newspapers, and digital publishers',
+      'Political research and public-policy analysis teams',
+      'Media intelligence and communications agencies',
+      'Editorial, archival, and content operations teams',
+    ],
+    challenges: [
+      'Newspaper archives, editions, and clippings scattered across formats without clean indexing.',
+      'Political coverage, speeches, policy shifts, and regional narratives tracked manually.',
+      'Sudden narrative spikes or coverage gaps spotted late across outlets and regions.',
+      'Editorial assets, fact-checks, and multi-channel releases managed in disconnected tools.',
+    ],
+    groups: [
+      {
+        title: 'Newspaper & political research',
+        blurb: 'Searchable print/digital press archives and structured political intelligence.',
+        items: [
+          'Newspaper archive indexing, OCR search, and clipping extraction',
+          'Political research, constituency & issue tracking, and entity mapping',
+          'Manifesto, policy statement, and legislative coverage comparison',
+          'Regional and multilingual press monitoring across states and cities',
+          'Source-linked research briefs and citation exports',
+        ],
+      },
+      {
+        title: 'Media monitoring & intelligence',
+        blurb: 'Track coverage volume, sentiment shifts, and emerging stories.',
+        items: [
+          'Cross-outlet press, broadcast, and feed ingestion',
+          'Topic, entity, and narrative trend detection',
+          'Share-of-voice and tone/sentiment analysis with source verification',
+          'Automated daily digests and alert rules',
+          'CSV, JSON, and briefing report exports',
+        ],
+      },
+      {
+        title: 'Publishing & content workflows',
+        blurb: 'Streamline editorial pipelines, media assets, and distribution.',
+        items: [
+          'Editorial intake, review, and approval workflows',
+          'Digital asset and media library management',
+          'Multi-channel web, newsletter, and feed publishing',
+          'Version history, attribution, and compliance checks',
+          'Audience engagement and readership analytics',
+        ],
+      },
+    ],
+    workflow: [
+      { title: 'Collect', text: 'Ingest newspapers, feeds, transcripts, and research sources.' },
+      { title: 'Index', text: 'Tag entities, regions, topics, and political or policy themes.' },
+      { title: 'Analyze', text: 'Compare coverage, spot narrative shifts, and verify citations.' },
+      { title: 'Publish', text: 'Move briefs and stories through review to distribution.' },
+      { title: 'Archive', text: 'Store searchable records and exports for ongoing research.' },
+    ],
+    technology: [
+      'RSS & feed pipelines',
+      'OCR & NLP indexing',
+      'PostgreSQL',
+      'REST APIs & webhooks',
+      'Research & publishing UI',
+    ],
+    mock: {
+      window: 'Media Tech',
+      title: 'Press & political research hub',
+      meta: 'Indexed editions & policy briefs, last 24 hours',
+      stats: [
+        { label: 'Articles indexed', value: '4,820', note: 'across 64 papers' },
+        { label: 'Political briefs', value: '38', note: '12 regions tracked' },
+        { label: 'Source match', value: '98.6%', note: 'verified citations' },
+      ],
+      series: [24, 32, 38, 45, 53, 61, 68, 76, 85],
+      rows: [
+        { a: 'PR-401', b: 'Regional newspaper archive batch', pill: 'Indexed' },
+        { a: 'POL-218', b: 'Policy & assembly coverage brief', pill: 'Ready' },
+        { a: 'MON-109', b: 'Cross-press narrative spike alert', pill: 'Flagged' },
+        { a: 'EXP-074', b: 'Research CSV & citation pack', pill: 'Exported' },
+      ],
+      templates: [
+        {
+          title: 'Newspaper archive',
+          lines: [
+            ['Editions scanned', '142'],
+            ['Entities tagged', '9.4k'],
+          ],
+        },
+        {
+          title: 'Political research',
+          lines: [
+            ['Active dossiers', '19'],
+            ['Updates today', '54'],
+          ],
+        },
+        {
+          title: 'Media alerts',
+          lines: [
+            ['Topics tracked', '28'],
+            ['New spikes', '5'],
+          ],
+        },
+        {
+          title: 'Editorial queue',
+          lines: [
+            ['In review', '11'],
+            ['Scheduled', '16'],
+          ],
+        },
+      ],
+    },
+  },
 ]
 
 export function getService(slug) {
@@ -902,14 +1022,14 @@ export const architecture = [
   { layer: 'Backend API', text: 'Forms, authentication, integrations, and business logic.' },
   {
     layer: 'Product / AI & Agent layer',
-    text: 'EdTech CRM and ERP, Governance, AI models and autonomous agents, Logistics, Financial, Supply Chain, and Health systems.',
+    text: 'EdTech CRM and ERP, Governance, AI models and autonomous agents, Logistics, Financial, Supply Chain, Health, and Media Tech systems.',
   },
   { layer: 'Security and operations', text: 'Identity, permissions, agent guardrails, logging, monitoring, backups, and governance.' },
 ]
 
 export const reasons = [
   { title: 'AI-first, engineering-led', text: 'Models, agents, and software are designed together, by the same team.' },
-  { title: 'Defined service architecture', text: 'Seven clear industry and AI areas, each with depth, rather than an unrelated list.' },
+  { title: 'Defined service architecture', text: 'Eight clear industry and AI areas, each with depth, rather than an unrelated list.' },
   { title: 'Industry and operational context', text: 'Solutions start from how the work actually happens.' },
   { title: 'Customizable and scalable', text: 'Built to fit today and extend as requirements grow.' },
   { title: 'Integrates with existing systems', text: 'Connects to the tools and data you already rely on.' },
@@ -953,6 +1073,13 @@ export const projects = [
     approach: 'A consent-first intake and lab workflow that routes verified results directly to the care team.',
   },
   {
+    service: 'media-tech',
+    status: 'Concept demonstration',
+    title: 'Searchable newspaper & political coverage intelligence',
+    problem: 'Research teams spend hours digging through press clippings and regional coverage to track policy and political issues.',
+    approach: 'Structured press indexing and topic/entity grouping with source citations and exportable research summaries.',
+  },
+  {
     service: 'governance',
     status: 'Concept demonstration',
     title: 'Grievances with a visible status',
@@ -971,6 +1098,7 @@ export const projects = [
 export const insightTopics = [
   { service: 'ai-model', title: 'Designing governed agentic AI workflows with human-in-the-loop controls' },
   { service: 'ai-model', title: 'Evaluation before deployment: a practical model and agent lifecycle' },
+  { service: 'media-tech', title: 'Structuring newspaper archives and political research with verifiable sources' },
   { service: 'financial-solutions', title: 'Automating ledger reconciliation without losing auditability' },
   { service: 'supply-chain', title: 'Connecting demand forecasting to supplier lead-time visibility' },
   { service: 'health-solutions', title: 'Privacy-first clinical workflows and interoperable patient intake' },
@@ -983,7 +1111,7 @@ export const roleAreas = [
   'AI / ML & agentic engineering',
   'Software development',
   'Data engineering',
-  'Product research',
+  'Product research & political/media analysis',
   'UI / UX design',
   'Business analysis',
 ]
@@ -991,7 +1119,11 @@ export const roleAreas = [
 export const faqs = [
   {
     q: 'What does Sofsure do?',
-    a: 'Sofsure is an AI-first technology company. We build intelligent models, agentic AI workflows, enterprise platforms, and connected digital solutions across seven services: EdTech, Governance, AI Model, Logistics, Financial Solutions, Supply Chain, and Health Solutions.',
+    a: 'Sofsure is an AI-first technology company. We build intelligent models, agentic AI workflows, enterprise platforms, and connected digital solutions across eight services: EdTech, Governance, AI Model, Logistics, Financial Solutions, Supply Chain, Health Solutions, and Media Tech.',
+  },
+  {
+    q: 'What is included under Media Tech?',
+    a: 'Media Tech covers newspaper research and political research alongside media monitoring, intelligence, and editorial publishing workflows—helping teams index press archives, track political and policy coverage, and manage content pipelines.',
   },
   {
     q: 'Do you build Agentic AI and autonomous agents?',

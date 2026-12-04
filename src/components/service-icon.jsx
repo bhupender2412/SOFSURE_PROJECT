@@ -13,6 +13,7 @@ const customIcons = {
   'financial-solutions': '/icons/financial-solutions.svg',
   'supply-chain': '/icons/supply-chain.svg',
   'health-solutions': '/icons/health-solutions.svg',
+  'media-tech': '/icons/media-tech.svg',
 }
 
 export function ServiceIcon({ slug, tone, className }) {

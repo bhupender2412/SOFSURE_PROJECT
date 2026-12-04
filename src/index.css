@@ -16,6 +16,7 @@
   --color-amber: var(--amber);
   --color-slate: var(--slate);
   --color-crimson: var(--crimson);
+  --color-plum: var(--plum);
   --color-sand: var(--sand);
 
   --color-ring: var(--ring);
@@ -65,6 +66,7 @@
   --amber: #b46914;
   --slate: #334e68;
   --crimson: #a83248;
+  --plum: #6d2878;
   --sand: #e9dccd;
   --card: #ffffff;
   --card-foreground: #141414;
