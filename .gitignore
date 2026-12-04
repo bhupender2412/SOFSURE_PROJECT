@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.vite/
+.env
+.env.*
+*.sqlite3
+*.db
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

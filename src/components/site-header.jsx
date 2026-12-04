@@ -1,0 +1,168 @@
+import { ChevronDown, Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { Logo } from '@/components/logo'
+import { ServiceIcon } from '@/components/service-icon'
+import { navLinks, services } from '@/lib/site'
+import { cn } from '@/lib/utils'
+
+export function SiteHeader() {
+  const { pathname } = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [mega, setMega] = useState(false)
+  const [mobile, setMobile] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setMega(false)
+        setMobile(false)
+      }
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  const close = () => {
+    setMega(false)
+    setMobile(false)
+  }
+  const solid = scrolled || mega || mobile
+  const linkClass = (href) =>
+    cn(
+      'rounded-lg px-4 py-2 text-base transition-colors duration-300',
+      solid ? 'hover:bg-foreground/5' : 'hover:bg-background/15',
+      pathname.startsWith(href) ? 'opacity-100' : 'opacity-70 hover:opacity-100',
+    )
+
+  return (
+    <header
+      onMouseLeave={() => setMega(false)}
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-colors duration-500',
+        solid ? 'bg-background/85 text-foreground backdrop-blur-xl' : 'text-background',
+      )}
+    >
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-6">
+        <Link to="/" onClick={close} aria-label="Sofsure home" className="mr-4 rounded-lg">
+          <Logo variant={solid ? 'light' : 'dark'} />
+        </Link>
+
+        <nav aria-label="Primary" className="hidden items-center lg:flex">
+          <Link to="/about" onClick={close} className={linkClass('/about')}>
+            About
+          </Link>
+          <button
+            type="button"
+            aria-expanded={mega}
+            aria-controls="services-menu"
+            onClick={(event) => setMega((open) => (event.detail === 0 ? !open : true))}
+            onMouseEnter={() => setMega(true)}
+            className={cn(linkClass('/services'), 'inline-flex items-center gap-1')}
+          >
+            Services
+            <ChevronDown className={cn('size-4 transition-transform duration-300', mega && 'rotate-180')} />
+          </button>
+          {navLinks.slice(1, 5).map((link) => (
+            <Link key={link.href} to={link.href} onClick={close} className={linkClass(link.href)}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2">
+          <Link
+            to="/contact"
+            onClick={close}
+            className={cn(
+              'hidden h-10 items-center rounded-lg px-4 text-sm font-medium transition-colors duration-300 sm:inline-flex',
+              solid
+                ? 'bg-foreground text-background hover:bg-foreground/85'
+                : 'bg-card text-foreground hover:bg-card/85',
+            )}
+          >
+            Let&apos;s talk
+          </Link>
+          <button
+            type="button"
+            aria-expanded={mobile}
+            aria-controls="mobile-menu"
+            aria-label={mobile ? 'Close menu' : 'Open menu'}
+            onClick={() => setMobile((open) => !open)}
+            className="inline-flex size-10 items-center justify-center rounded-lg lg:hidden"
+          >
+            {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="services-menu"
+        className={cn(
+          'absolute inset-x-0 top-16 border-y bg-background/95 backdrop-blur-xl',
+          mega ? 'hidden lg:block' : 'hidden',
+        )}
+      >
+        <div key={String(mega)} className="mx-auto grid w-full max-w-6xl grid-cols-4 gap-3 px-6 py-6">
+          {services.map((service, index) => (
+            <Link
+              key={service.slug}
+              to={`/services/${service.slug}`}
+              onClick={close}
+              style={{ animationDelay: `${index * 60}ms` }}
+              className="animate-swap-in group flex flex-col gap-3 rounded-xl border bg-card p-5 transition-shadow duration-300 hover:shadow-lg"
+            >
+              <ServiceIcon slug={service.slug} tone={service.tone} />
+              <span className="text-lg font-medium">{service.name}</span>
+              <span className="text-sm leading-relaxed text-muted-foreground">{service.summary}</span>
+              <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                {service.groups.map((group) => (
+                  <li
+                    key={group.title}
+                    className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"
+                  >
+                    {group.title}
+                  </li>
+                ))}
+              </ul>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <div id="mobile-menu" hidden={!mobile} className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t lg:hidden">
+        <nav aria-label="Mobile" className="flex flex-col gap-1 px-6 py-6">
+          <p className="px-2 pb-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">Services</p>
+          {services.map((service) => (
+            <Link
+              key={service.slug}
+              to={`/services/${service.slug}`}
+              onClick={close}
+              className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl hover:bg-muted"
+            >
+              <ServiceIcon slug={service.slug} tone={service.tone} />
+              {service.name}
+            </Link>
+          ))}
+          <p className="px-2 pb-1 pt-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">Company</p>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={close}
+              className="rounded-lg px-2 py-3 text-xl hover:bg-muted"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  )
+}

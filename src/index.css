@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './shadcn.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --color-ink: var(--ink);
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-teal: var(--teal);
+  --color-copper: var(--copper);
+  --color-sand: var(--sand);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+
+  --animate-fade-up: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-swap-in: swap-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-progress: progress 7s linear forwards;
+  --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+}
+
+:root {
+  color-scheme: light;
+  --font-host: 'Host Grotesk Variable';
+  --font-dm-mono: 'DM Mono';
+  --background: oklch(0.987 0.003 106);
+  --foreground: #141414;
+  --ink: #050505;
+  --blue: #2b62b3;
+  --green: #3a7a24;
+  --teal: #1d5a52;
+  --copper: #9a4f2c;
+  --sand: #e9dccd;
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #141414;
+  --primary-foreground: #ffffff;
+  --secondary: #f3f1ee;
+  --secondary-foreground: #141414;
+  --muted: #f3f1ee;
+  --muted-foreground: #6b6a64;
+  --accent: #f3f1ee;
+  --accent-foreground: #141414;
+  --destructive: #c2274b;
+  --border: rgb(15 15 15 / 0.1);
+  --input: rgb(15 15 15 / 0.16);
+  --ring: #2b62b3;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgb(255 255 255 / 0.28) 1px, transparent 1.4px);
+    background-size: 9px 9px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 55%, #000 0%, transparent 75%);
+  }
+  .dot-grid-dark {
+    background-image: radial-gradient(rgb(15 15 15 / 0.14) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-fade-up,
+  .animate-swap-in,
+  .animate-float,
+  .animate-progress,
+  .animate-pulse-ring,
+  .animate-nudge {
+    animation: none !important;
+  }
+  .animate-progress {
+    width: 100%;
+  }
+}
