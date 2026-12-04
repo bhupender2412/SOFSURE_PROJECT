@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Image } from '@/components/image'
 import { Link } from 'react-router-dom'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { Reveal } from '@/components/reveal'
 import { services, toneBg, toneImage, toneText } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -46,11 +46,23 @@ function TemplateCard({ service, index, className }) {
 export function Showcase() {
   const sectionRef = useRef(null)
   const [active, setActive] = useState(0)
-  const [manualIndex, setManualIndex] = useState(null)
-  const lastYRef = useRef(typeof window !== 'undefined' ? window.scrollY : 0)
+  const prevYRef = useRef(typeof window !== 'undefined' ? window.scrollY : 0)
+  const programmaticScrollRef = useRef(false)
+  const scrollUnlockTimerRef = useRef(null)
 
   const service = services[active]
   const { line, area } = stepPath(service.mock.series, 520, 96)
+
+  const getRunwayMetrics = useCallback(() => {
+    const el = sectionRef.current
+    if (!el) return null
+    const rect = el.getBoundingClientRect()
+    const docTop = rect.top + window.scrollY
+    const vh = window.innerHeight || 1
+    const startOffset = vh * 0.35
+    const totalTravel = Math.max(1, rect.height - vh * 0.85)
+    return { docTop, startOffset, totalTravel }
+  }, [])
 
   useEffect(() => {
     const el = sectionRef.current
@@ -61,14 +73,19 @@ export function Showcase() {
     const updateFromScroll = () => {
       rafId = 0
       const currentY = window.scrollY
-      const scrollingDown = currentY >= lastYRef.current
-      lastYRef.current = currentY
+      const scrollingDown = currentY >= prevYRef.current
+      prevYRef.current = currentY
 
-      const rect = el.getBoundingClientRect()
-      const vh = window.innerHeight || 1
-      const startOffset = vh * 0.35
-      const totalTravel = Math.max(1, rect.height - vh * 0.85)
-      const traveled = startOffset - rect.top
+      if (programmaticScrollRef.current) {
+        return
+      }
+
+      const metrics = getRunwayMetrics()
+      if (!metrics) return
+
+      const { docTop, startOffset, totalTravel } = metrics
+      const currentRectTop = docTop - currentY
+      const traveled = startOffset - currentRectTop
       const rawProgress = Math.min(1, Math.max(0, traveled / totalTravel))
 
       const pacedProgress = Math.pow(rawProgress, 1.15)
@@ -82,14 +99,6 @@ export function Showcase() {
         targetIndex = 0
       }
 
-      if (manualIndex !== null) {
-        if (Math.abs(currentY - lastYRef.current) > 2 || targetIndex !== manualIndex) {
-          setManualIndex(null)
-        } else {
-          return
-        }
-      }
-
       setActive((prev) => (prev === targetIndex ? prev : targetIndex))
     }
 
@@ -99,20 +108,59 @@ export function Showcase() {
       }
     }
 
+    const onWheelOrTouch = () => {
+      programmaticScrollRef.current = false
+      if (scrollUnlockTimerRef.current) {
+        clearTimeout(scrollUnlockTimerRef.current)
+      }
+    }
+
     updateFromScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
+    window.addEventListener('wheel', onWheelOrTouch, { passive: true })
+    window.addEventListener('touchstart', onWheelOrTouch, { passive: true })
 
     return () => {
       cancelAnimationFrame(rafId)
+      if (scrollUnlockTimerRef.current) {
+        clearTimeout(scrollUnlockTimerRef.current)
+      }
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      window.removeEventListener('wheel', onWheelOrTouch)
+      window.removeEventListener('touchstart', onWheelOrTouch)
     }
-  }, [manualIndex])
+  }, [getRunwayMetrics])
 
   const handleSelect = (index) => {
-    setManualIndex(index)
     setActive(index)
+    const metrics = getRunwayMetrics()
+    if (!metrics) return
+
+    const { docTop, totalTravel } = metrics
+    const segments = services.length
+    const segmentFraction = index === 0 ? 0 : (index + 0.35) / segments
+    const targetPaced = Math.min(1, (segmentFraction * segments) / (segments - 0.25))
+    const targetRaw = index === 0 ? 0 : Math.min(1, Math.max(0, Math.pow(targetPaced, 1 / 1.15)))
+    const sectionAnchorY = Math.max(0, docTop - 64)
+    const targetScrollY = sectionAnchorY + targetRaw * totalTravel
+
+    programmaticScrollRef.current = true
+    if (scrollUnlockTimerRef.current) {
+      clearTimeout(scrollUnlockTimerRef.current)
+    }
+
+    window.scrollTo({
+      top: targetScrollY,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+
+    prevYRef.current = targetScrollY
+    scrollUnlockTimerRef.current = setTimeout(() => {
+      programmaticScrollRef.current = false
+      prevYRef.current = window.scrollY
+    }, 850)
   }
 
   return (
