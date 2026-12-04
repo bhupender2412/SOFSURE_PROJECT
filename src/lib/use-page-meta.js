@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 
 const DEFAULT_TITLE = 'Sofsure | Technology with Intent'
 const DEFAULT_DESCRIPTION =
-  'Sofsure is an AI-first technology company building intelligent models, enterprise platforms, and connected digital solutions across EdTech, Governance, AI Model, and Logistics.'
+  'Sofsure is an AI-first technology company building intelligent models, agentic AI systems, enterprise platforms, and connected digital solutions across EdTech, Governance, AI Model, Logistics, Financial Solutions, Supply Chain, and Health Solutions.'
 
 export function usePageMeta({ title, description } = {}) {
   useEffect(() => {

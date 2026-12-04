@@ -2,15 +2,23 @@ import { BrainCircuit, GraduationCap, Landmark, Truck } from 'lucide-react'
 import { toneBg } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const icons = {
+const lucideIcons = {
   edtech: GraduationCap,
   governance: Landmark,
   'ai-model': BrainCircuit,
   logistics: Truck,
 }
 
+const customIcons = {
+  'financial-solutions': '/icons/financial-solutions.svg',
+  'supply-chain': '/icons/supply-chain.svg',
+  'health-solutions': '/icons/health-solutions.svg',
+}
+
 export function ServiceIcon({ slug, tone, className }) {
-  const Icon = icons[slug] ?? BrainCircuit
+  const customSrc = customIcons[slug]
+  const Icon = lucideIcons[slug] ?? BrainCircuit
+
   return (
     <span
       className={cn(
@@ -19,7 +27,11 @@ export function ServiceIcon({ slug, tone, className }) {
         className,
       )}
     >
-      <Icon className="size-5" aria-hidden="true" />
+      {customSrc ? (
+        <img src={customSrc} alt="" aria-hidden="true" className="size-5 brightness-0 invert" />
+      ) : (
+        <Icon className="size-5" aria-hidden="true" />
+      )}
     </span>
   )
 }

@@ -105,7 +105,7 @@ export function SiteHeader() {
       <div
         id="services-menu"
         className={cn(
-          'absolute inset-x-0 top-16 border-y bg-background/95 backdrop-blur-xl',
+          'absolute inset-x-0 top-16 max-h-[calc(100svh-4rem)] overflow-y-auto border-y bg-background/95 backdrop-blur-xl',
           mega ? 'hidden lg:block' : 'hidden',
         )}
       >
@@ -115,17 +115,19 @@ export function SiteHeader() {
               key={service.slug}
               to={`/services/${service.slug}`}
               onClick={close}
-              style={{ animationDelay: `${index * 60}ms` }}
-              className="animate-swap-in group flex flex-col gap-3 rounded-xl border bg-card p-5 transition-shadow duration-300 hover:shadow-lg"
+              style={{ animationDelay: `${index * 45}ms` }}
+              className="animate-swap-in group flex flex-col gap-2.5 rounded-xl border bg-card p-4 transition-shadow duration-300 hover:shadow-lg"
             >
-              <ServiceIcon slug={service.slug} tone={service.tone} />
-              <span className="text-lg font-medium">{service.name}</span>
-              <span className="text-sm leading-relaxed text-muted-foreground">{service.summary}</span>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
+              <div className="flex items-center gap-3">
+                <ServiceIcon slug={service.slug} tone={service.tone} />
+                <span className="text-base font-medium">{service.name}</span>
+              </div>
+              <span className="text-xs leading-relaxed text-muted-foreground">{service.summary}</span>
+              <ul className="mt-auto flex flex-wrap gap-1 pt-1.5">
                 {service.groups.map((group) => (
                   <li
                     key={group.title}
-                    className="rounded-md bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"
+                    className="rounded-md bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
                   >
                     {group.title}
                   </li>

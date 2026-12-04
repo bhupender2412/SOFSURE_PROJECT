@@ -11,14 +11,14 @@ const technologies = [
   'PostgreSQL',
   'FastAPI',
   'Node.js',
-  'Scikit-learn',
-  'REST APIs',
-  'WebSockets',
-  'MongoDB',
+  'Agentic AI',
+  'Multi-Agent',
+  'Tool Calling',
   'Embeddings',
   'RAG',
+  'REST APIs',
+  'WebSockets',
   'ETL pipelines',
-  'Webhooks',
   'Cloud',
 ]
 
@@ -54,7 +54,7 @@ export function TechOrbit() {
           Engineered across the full stack
         </h2>
         <p className="text-pretty text-lg leading-relaxed text-foreground/80 md:text-xl">
-          AI and ML, data, backend, frontend, cloud, and integrations, selected to fit each project.
+          AI models, autonomous agents, data, backend, frontend, cloud, and integrations, selected to fit each project.
         </p>
       </Reveal>
 

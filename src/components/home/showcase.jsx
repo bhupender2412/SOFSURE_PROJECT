@@ -6,9 +6,6 @@ import { Reveal } from '@/components/reveal'
 import { services, toneBg, toneImage, toneText } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const punctuation = [',', ',', '', '']
-const joiners = [' ', ' ', ' and ', '']
-
 function stepPath(series, width, height) {
   const max = Math.max(...series)
   const step = width / series.length
@@ -60,32 +57,36 @@ export function Showcase() {
 
   return (
     <section id="services" className="relative overflow-hidden py-24 md:py-32">
-      <Reveal className="mx-auto w-full max-w-4xl px-6 text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Our four services</p>
-        <h2 className="mt-5 text-balance text-4xl font-normal tracking-tight md:text-6xl">
-          One company, four services:{' '}
+      <Reveal className="mx-auto w-full max-w-5xl px-6 text-center">
+        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Our seven services</p>
+        <h2 className="mt-5 text-balance text-3xl font-normal tracking-tight md:text-5xl">
+          One company, seven services:{' '}
           <span role="tablist" aria-label="Services">
-            {services.map((item, index) => (
-              <Fragment key={item.slug}>
-                <span className="whitespace-nowrap">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={index === active}
-                    aria-controls="showcase-panel"
-                    onClick={() => setActive(index)}
-                    className={cn(
-                      'rounded-md transition-colors duration-500',
-                      index === active ? toneText[item.tone] : 'hover:text-muted-foreground',
-                    )}
-                  >
-                    {item.name}
-                  </button>
-                  {punctuation[index]}
-                </span>
-                {joiners[index]}
-              </Fragment>
-            ))}
+            {services.map((item, index) => {
+              const isLast = index === services.length - 1
+              const isSecondLast = index === services.length - 2
+              return (
+                <Fragment key={item.slug}>
+                  <span className="whitespace-nowrap">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={index === active}
+                      aria-controls="showcase-panel"
+                      onClick={() => setActive(index)}
+                      className={cn(
+                        'rounded-md transition-colors duration-500',
+                        index === active ? toneText[item.tone] : 'hover:text-muted-foreground',
+                      )}
+                    >
+                      {item.name}
+                    </button>
+                    {!isLast && !isSecondLast ? ',' : ''}
+                  </span>
+                  {isSecondLast ? ' and ' : !isLast ? ' ' : ''}
+                </Fragment>
+              )
+            })}
           </span>
         </h2>
       </Reveal>

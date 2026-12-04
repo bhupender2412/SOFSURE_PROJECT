@@ -3,6 +3,9 @@ export const toneImage = {
   green: '/textures/green.png',
   teal: '/textures/teal.png',
   copper: '/textures/copper.png',
+  amber: '/textures/amber.png',
+  slate: '/textures/slate.png',
+  crimson: '/textures/crimson.png',
 }
 
 export const toneText = {
@@ -10,6 +13,9 @@ export const toneText = {
   green: 'text-green',
   teal: 'text-teal',
   copper: 'text-copper',
+  amber: 'text-amber',
+  slate: 'text-slate',
+  crimson: 'text-crimson',
 }
 
 export const toneBg = {
@@ -17,9 +23,12 @@ export const toneBg = {
   green: 'bg-green',
   teal: 'bg-teal',
   copper: 'bg-copper',
+  amber: 'bg-amber',
+  slate: 'bg-slate',
+  crimson: 'bg-crimson',
 }
 
-export const tones = ['blue', 'green', 'teal', 'copper']
+export const tones = ['blue', 'green', 'teal', 'copper', 'amber', 'slate', 'crimson']
 
 export const navLinks = [
   { label: 'About', href: '/about' },
@@ -272,21 +281,21 @@ export const services = [
     slug: 'ai-model',
     name: 'AI Model',
     tone: 'teal',
-    summary: 'AI model development and applied AI capabilities.',
-    positioning: 'Designing and developing AI models that turn data into useful intelligence.',
+    summary: 'AI model development, agentic AI systems, and autonomous multi-agent workflows.',
+    positioning: 'Designing and developing AI models and autonomous agents that turn data into useful intelligence.',
     overview:
-      'AI Model is a standalone service covering the full model lifecycle: from defining the problem and preparing data, through training and evaluation, to deployment, integration, and ongoing improvement.',
+      'AI Model covers the full model and agentic AI lifecycle: from defining the problem and preparing data, through training, evaluation, and tool-using agent orchestration, to governed deployment, integration, and ongoing improvement.',
     audience: [
-      'Businesses seeking AI model capabilities',
-      'Institutions with data they want to put to work',
-      'Product teams integrating applied AI',
-      'Operations teams exploring prediction and automation',
+      'Businesses seeking custom AI models and agentic automation',
+      'Institutions with data and multi-step workflows they want to automate',
+      'Product teams integrating applied AI and tool-calling agents',
+      'Operations teams exploring prediction, reasoning, and human-in-the-loop agents',
     ],
     challenges: [
-      'Unclear whether a problem is a good fit for a model.',
-      'Data that is incomplete, inconsistent, or not ready for training.',
-      'Models that perform in experiments but are hard to deploy.',
-      'No plan for monitoring quality after release.',
+      'Unclear whether a problem needs a predictive model, a retrieval pipeline, or an autonomous agent.',
+      'Data that is incomplete, inconsistent, or disconnected from operational tools.',
+      'Models and LLM agents that work in demos but lack guardrails, tool permissions, or audit trails.',
+      'No plan for monitoring drift, hallucinations, or quality after release.',
     ],
     groups: [
       {
@@ -302,80 +311,88 @@ export const services = [
         ],
       },
       {
-        title: 'Model families',
-        blurb: 'Application areas, selected to fit the problem.',
+        title: 'Agentic AI & agents',
+        blurb: 'Goal-directed agents that plan, call tools, and collaborate safely.',
         items: [
-          'Classification and prediction',
-          'Forecasting and regression',
-          'Computer vision and image understanding',
-          'Natural language processing',
-          'Recommendation and ranking',
-          'Anomaly detection and pattern recognition',
+          'Autonomous task-planning and reasoning agents',
+          'Multi-agent orchestration and role delegation',
+          'Tool-use, function calling, and API action connectors',
+          'Memory, state management, and RAG knowledge grounding',
+          'Human-in-the-loop approval gates and action guardrails',
+          'Agent trace logging, evals, and reliability monitoring',
         ],
       },
       {
-        title: 'Responsible delivery',
-        blurb: 'Evidence, documentation, and human oversight.',
+        title: 'Model families & responsible delivery',
+        blurb: 'Core model capabilities backed by validation and oversight.',
         items: [
+          'Classification, prediction, and forecasting',
+          'Natural language processing and computer vision',
+          'Recommendation, ranking, and anomaly detection',
           'Validation, performance testing, and error analysis',
-          'Documented evaluation methods',
-          'Responsible-use considerations',
-          'Human oversight in the loop',
-          'Clear limits on what a model can claim',
+          'Documented evaluation methods and clear operational limits',
         ],
       },
     ],
     workflow: [
-      { title: 'Define', text: 'Frame the problem and assess feasibility.' },
-      { title: 'Prepare', text: 'Clean data and engineer useful features.' },
-      { title: 'Train', text: 'Experiment, train, and fine-tune where appropriate.' },
-      { title: 'Evaluate', text: 'Validate performance and analyse errors.' },
-      { title: 'Deploy', text: 'Integrate through APIs, then monitor and improve.' },
+      { title: 'Define', text: 'Frame the problem, agent boundaries, and feasibility.' },
+      { title: 'Prepare', text: 'Clean data, structure knowledge bases, and define tool contracts.' },
+      { title: 'Build & Train', text: 'Train models, tune prompts, and wire agent orchestration.' },
+      { title: 'Evaluate', text: 'Validate accuracy, tool safety, and failure modes.' },
+      { title: 'Deploy', text: 'Integrate through APIs with guardrails, traces, and continuous monitoring.' },
     ],
-    technology: ['Python', 'PyTorch', 'Scikit-learn', 'Model APIs', 'Embeddings and RAG where relevant'],
+    technology: [
+      'Python',
+      'PyTorch',
+      'Scikit-learn',
+      'Agentic AI & tool-calling',
+      'Multi-agent workflows',
+      'Embeddings and RAG',
+      'Model & agent APIs',
+    ],
     mock: {
-      window: 'AI Model',
-      title: 'Evaluation run',
-      meta: 'Classifier v3, held-out validation set',
+      window: 'AI Model & Agents',
+      title: 'Model & agent evaluation run',
+      meta: 'Classifier v3 + ops triage agent, held-out validation set',
       stats: [
-        { label: 'Samples', value: '12,400', note: 'validation split' },
-        { label: 'Epochs', value: '24', note: 'early stop at 19' },
-        { label: 'Checks', value: '6 of 7', note: '1 needs review' },
+        { label: 'Eval cases', value: '12,400', note: 'validation split' },
+        { label: 'Agent steps', value: '99.2%', note: 'valid tool calls' },
+        { label: 'Checks', value: '6 of 7', note: '1 human gate' },
       ],
       series: [14, 30, 43, 52, 60, 66, 70, 73, 75],
       rows: [
         { a: 'Data validation', b: 'Schema and drift', pill: 'Passed' },
-        { a: 'Error analysis', b: 'Per-class review', pill: 'Passed' },
-        { a: 'Bias review', b: 'Segment metrics', pill: 'In review' },
-        { a: 'API contract', b: 'Latency budget', pill: 'Passed' },
+        { a: 'Agent tool guard', b: 'Permission & sandbox check', pill: 'Passed' },
+        { a: 'Error & trace audit', b: 'Per-class & step review', pill: 'In review' },
+        { a: 'API contract', b: 'Latency & fallback budget', pill: 'Passed' },
       ],
       templates: [
         {
-          title: 'Data preparation',
+          title: 'Data & RAG prep',
           lines: [
             ['Rows cleaned', '98%'],
-            ['Features', '42'],
+            ['Indexed chunks', '14.2k'],
           ],
         },
         {
-          title: 'Experiment log',
+          title: 'Agent orchestration',
           lines: [
-            ['Runs', '31'],
-            ['Best run', '#27'],
+            ['Active agents', '6'],
+            ['Approval gates', '3'],
           ],
         },
         {
           title: 'Deployment',
           lines: [
-            ['Version', 'v3'],
+            ['Version', 'v3.2'],
             ['Endpoint', 'Staging'],
           ],
         },
         {
-          title: 'Monitoring',
+          title: 'Trace & drift monitor',
           lines: [
             ['Drift', 'Stable'],
-            ['Alerts', '0'],
+            ['Guard alerts', '0'],
           ],
         },
       ],
@@ -495,6 +512,357 @@ export const services = [
       ],
     },
   },
+  {
+    slug: 'financial-solutions',
+    name: 'Financial Solutions',
+    tone: 'amber',
+    summary: 'Intelligent financial operations, reconciliation, risk analytics, and compliance workflows.',
+    positioning: 'Accurate, auditable financial platforms and AI workflows built for control and clarity.',
+    overview:
+      'Financial Solutions brings automated reconciliation, billing and ledger workflows, anomaly detection, and audit-ready reporting into connected systems that reduce manual close cycles and operational risk.',
+    audience: [
+      'Financial services and fintech teams',
+      'Enterprise finance and accounting operations',
+      'Lending, payments, and treasury teams',
+      'Risk, audit, and compliance leaders',
+    ],
+    challenges: [
+      'Settlements, invoices, and bank feeds reconciled manually across spreadsheets.',
+      'Delayed visibility into cash position, receivables, and aging balances.',
+      'Fraudulent or anomalous transactions flagged too late in the cycle.',
+      'Audit trails and regulatory reports assembled by hand at period end.',
+    ],
+    groups: [
+      {
+        title: 'Core finance & reconciliation',
+        blurb: 'Automated matching, billing, and ledger accuracy.',
+        items: [
+          'Automated payment and ledger reconciliation',
+          'Invoicing, billing, and subscription workflows',
+          'Accounts payable and receivable automation',
+          'Multi-entity financial reporting and close dashboards',
+          'Payment gateway and banking API integrations',
+        ],
+      },
+      {
+        title: 'Risk & fraud intelligence',
+        blurb: 'Detect anomalies and score credit risk with clear evidence.',
+        items: [
+          'Real-time transaction anomaly and fraud scoring',
+          'Credit underwriting and default risk models',
+          'Document extraction for KYC, invoices, and statements',
+          'Cash-flow forecasting and liquidity modeling',
+          'Explainable risk flags for analyst review',
+        ],
+      },
+      {
+        title: 'Governance & compliance',
+        blurb: 'Immutable logs, permissions, and regulatory readiness.',
+        items: [
+          'Role-based approvals and maker-checker workflows',
+          'Immutable audit logs and change history',
+          'AML and KYC verification workflows',
+          'Automated compliance and regulatory reporting',
+          'Controlled data retention and encryption',
+        ],
+      },
+    ],
+    workflow: [
+      { title: 'Ingest', text: 'Capture transactions, invoices, and bank feeds securely.' },
+      { title: 'Validate', text: 'Normalize records and run schema and policy checks.' },
+      { title: 'Reconcile', text: 'Match entries automatically and isolate exceptions.' },
+      { title: 'Assess', text: 'Score risk, surface anomalies, and route approvals.' },
+      { title: 'Report', text: 'Deliver audit-ready ledgers and live financial visibility.' },
+    ],
+    technology: [
+      'PostgreSQL',
+      'Python FastAPI',
+      'Event-driven ledgers',
+      'Anomaly & risk models',
+      'Audit logging & RBAC',
+    ],
+    mock: {
+      window: 'Financial Solutions',
+      title: 'Reconciliation & risk monitor',
+      meta: 'Daily settlement batches, last 24 hours',
+      stats: [
+        { label: 'Matched', value: '99.4%', note: '48,210 entries' },
+        { label: 'Exceptions', value: '19', note: 'queued for review' },
+        { label: 'Risk alerts', value: '4', note: '2 high priority' },
+      ],
+      series: [42, 49, 55, 61, 68, 74, 81, 86, 92],
+      rows: [
+        { a: 'BATCH-904', b: 'Gateway settlement', pill: 'Reconciled' },
+        { a: 'INV-4412', b: 'Amount variance check', pill: 'Needs review' },
+        { a: 'TXN-88210', b: 'Velocity anomaly rule', pill: 'Flagged' },
+        { a: 'PAY-3109', b: 'Vendor payout run', pill: 'Approved' },
+      ],
+      templates: [
+        {
+          title: 'Ledger matching',
+          lines: [
+            ['Auto-matched', '99.4%'],
+            ['Unmatched', '19'],
+          ],
+        },
+        {
+          title: 'Receivables aging',
+          lines: [
+            ['Current', '$1.42M'],
+            ['Overdue >30d', '$84k'],
+          ],
+        },
+        {
+          title: 'Risk screening',
+          lines: [
+            ['Screened', '12,840'],
+            ['Escalated', '4'],
+          ],
+        },
+        {
+          title: 'Approval queue',
+          lines: [
+            ['Pending sign-off', '7'],
+            ['SLA on track', '100%'],
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'supply-chain',
+    name: 'Supply Chain',
+    tone: 'slate',
+    summary: 'End-to-end supply chain planning, procurement, demand forecasting, and supplier visibility.',
+    positioning: 'Resilient, data-driven supply chain systems that connect procurement, inventory, and demand.',
+    overview:
+      'Supply Chain connects upstream suppliers, demand forecasting, procurement workflows, and multi-tier inventory visibility so organizations spot bottlenecks early and balance stock across networks.',
+    audience: [
+      'Manufacturing and distribution enterprises',
+      'Procurement and sourcing teams',
+      'Demand planning and S&OP leaders',
+      'Multi-site inventory and operations managers',
+    ],
+    challenges: [
+      'Demand forecasts disconnected from procurement and production schedules.',
+      'Limited visibility into tier-one and tier-two supplier lead times and risks.',
+      'Stockouts at high-demand nodes alongside excess inventory elsewhere.',
+      'Purchase orders, ASN notices, and supplier scorecards tracked manually.',
+    ],
+    groups: [
+      {
+        title: 'Demand & inventory planning',
+        blurb: 'Forecast demand and optimize stock levels across locations.',
+        items: [
+          'AI-assisted demand forecasting and seasonality modeling',
+          'Multi-echelon inventory optimization and safety stock rules',
+          'Automated reorder point and replenishment triggers',
+          'Scenario simulation for supply disruptions',
+          'S&OP planning dashboards and variance tracking',
+        ],
+      },
+      {
+        title: 'Procurement & supplier portals',
+        blurb: 'Streamline sourcing, purchase orders, and vendor performance.',
+        items: [
+          'Supplier onboarding, catalogs, and contract tracking',
+          'Purchase order lifecycle and ASN management',
+          'Vendor lead-time, fill-rate, and quality scorecards',
+          'RFQ workflows and bid comparison tools',
+          'ERP and EDI/API supplier integrations',
+        ],
+      },
+      {
+        title: 'Network control tower',
+        blurb: 'End-to-end visibility from raw materials to customer fulfilment.',
+        items: [
+          'Cross-tier supply chain control tower dashboards',
+          'Bottleneck, lead-time drift, and disruption alerts',
+          'Batch, lot, and serial traceability workflows',
+          'Order allocation and fulfilment prioritization',
+          'Carbon, waste, and sustainability reporting metrics',
+        ],
+      },
+    ],
+    workflow: [
+      { title: 'Forecast', text: 'Model demand signals across regions, channels, and SKUs.' },
+      { title: 'Source', text: 'Generate replenishment plans and align supplier orders.' },
+      { title: 'Coordinate', text: 'Track production milestones, ASNs, and inbound lead times.' },
+      { title: 'Balance', text: 'Reallocate stock dynamically as demand or supply shifts.' },
+      { title: 'Optimize', text: 'Review supplier performance and refine planning parameters.' },
+    ],
+    technology: [
+      'Forecasting models',
+      'ETL / ELT pipelines',
+      'PostgreSQL',
+      'REST APIs & webhooks',
+      'Control tower dashboards',
+    ],
+    mock: {
+      window: 'Supply Chain',
+      title: 'Network control tower',
+      meta: 'Active purchase orders & stock health, this week',
+      stats: [
+        { label: 'Fill rate', value: '96.8%', note: 'across 18 suppliers' },
+        { label: 'Open POs', value: '244', note: '11 delayed' },
+        { label: 'Stock cover', value: '28 d', note: 'network average' },
+      ],
+      series: [52, 54, 58, 56, 64, 69, 73, 79, 84],
+      rows: [
+        { a: 'PO-7812', b: 'Component tier-1 supplier', pill: 'On schedule' },
+        { a: 'SKU-409', b: 'West DC safety stock', pill: 'Reorder triggered' },
+        { a: 'PO-7829', b: 'Packaging vendor B', pill: '+2d lead time' },
+        { a: 'ASN-1194', b: 'Inbound port clearance', pill: 'In transit' },
+      ],
+      templates: [
+        {
+          title: 'Demand forecast',
+          lines: [
+            ['Forecast accuracy', '92%'],
+            ['SKUs modeled', '4,820'],
+          ],
+        },
+        {
+          title: 'Supplier scorecards',
+          lines: [
+            ['On-time rate', '94%'],
+            ['At-risk vendors', '3'],
+          ],
+        },
+        {
+          title: 'Replenishment',
+          lines: [
+            ['Auto-POs queued', '31'],
+            ['Stockout risk', '5 SKUs'],
+          ],
+        },
+        {
+          title: 'Lot traceability',
+          lines: [
+            ['Active batches', '612'],
+            ['Holds', '1'],
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'health-solutions',
+    name: 'Health Solutions',
+    tone: 'crimson',
+    summary: 'Clinical workflow platforms, patient engagement, diagnostics support, and healthcare operations.',
+    positioning: 'Secure, human-centered digital health platforms built for clinical clarity and operational care.',
+    overview:
+      'Health Solutions supports healthcare providers, diagnostic networks, and care teams with patient intake and scheduling, longitudinal care coordination, clinical decision-support tools, and privacy-first hospital operations.',
+    audience: [
+      'Hospitals, clinics, and healthcare networks',
+      'Diagnostic laboratories and imaging centers',
+      'Digital health and telehealth providers',
+      'Care coordination and clinical operations teams',
+    ],
+    challenges: [
+      'Patient intake, referrals, and follow-ups fragmented across disconnected systems.',
+      'Clinicians spending excessive time on administrative documentation and chart lookup.',
+      'Diagnostic turnaround and lab reporting delayed by manual handoffs.',
+      'Strict privacy, consent, and audit requirements across patient data flows.',
+    ],
+    groups: [
+      {
+        title: 'Patient & care coordination',
+        blurb: 'Connected patient journeys from intake through follow-up.',
+        items: [
+          'Digital patient intake, triage, and appointment scheduling',
+          'Longitudinal care plans and referral tracking',
+          'Patient portals and automated follow-up reminders',
+          'Teleconsultation and care-team messaging workflows',
+          'Discharge summaries and post-care adherence tracking',
+        ],
+      },
+      {
+        title: 'Clinical & diagnostic workflows',
+        blurb: 'Streamline lab operations, documentation, and clinician support.',
+        items: [
+          'Diagnostic lab order, sample, and report workflows',
+          'AI-assisted clinical summarization and coding support',
+          'Medical imaging and triage prioritization models',
+          'Human-in-the-loop clinical decision support tools',
+          'EHR / HL7 / FHIR interoperability connectors',
+        ],
+      },
+      {
+        title: 'Healthcare operations & privacy',
+        blurb: 'Operational visibility backed by strict access controls.',
+        items: [
+          'Bed, ward, and resource utilization dashboards',
+          'Billing, claims, and insurance verification workflows',
+          'Consent management and fine-grained role permissions',
+          'Encrypted health records and full access audit trails',
+          'Operational SLA and turnaround reporting',
+        ],
+      },
+    ],
+    workflow: [
+      { title: 'Intake', text: 'Capture patient demographics, consent, and symptoms digitally.' },
+      { title: 'Triage', text: 'Route appointments, referrals, and diagnostic orders cleanly.' },
+      { title: 'Care', text: 'Support clinicians with unified records and governed AI tools.' },
+      { title: 'Follow-up', text: 'Deliver lab reports, care instructions, and reminders.' },
+      { title: 'Measure', text: 'Monitor turnaround times, outcomes, and operational capacity.' },
+    ],
+    technology: [
+      'HL7 / FHIR APIs',
+      'Encrypted PostgreSQL',
+      'Role-based access & audit',
+      'Clinical NLP & triage models',
+      'Accessible patient portals',
+    ],
+    mock: {
+      window: 'Health Solutions',
+      title: 'Care & diagnostics coordination',
+      meta: 'Outpatient & lab workflows, today',
+      stats: [
+        { label: 'Appointments', value: '642', note: '94% checked in' },
+        { label: 'Lab TAT', value: '2.4 h', note: 'median turnaround' },
+        { label: 'Follow-ups', value: '128', note: 'scheduled today' },
+      ],
+      series: [28, 35, 44, 51, 59, 64, 72, 77, 83],
+      rows: [
+        { a: 'OPD-Cardiology', b: 'Intake & vitals complete', pill: 'Ready' },
+        { a: 'LAB-9921', b: 'Pathology panel review', pill: 'In progress' },
+        { a: 'REF-304', b: 'Specialist referral sync', pill: 'Confirmed' },
+        { a: 'DIS-118', b: 'Post-care follow-up plan', pill: 'Sent' },
+      ],
+      templates: [
+        {
+          title: 'Patient intake',
+          lines: [
+            ['Pre-registered', '88%'],
+            ['Consent verified', '100%'],
+          ],
+        },
+        {
+          title: 'Diagnostics queue',
+          lines: [
+            ['Reports released', '310'],
+            ['Urgent flags', '3'],
+          ],
+        },
+        {
+          title: 'Care adherence',
+          lines: [
+            ['Follow-ups kept', '91%'],
+            ['Outreach due', '24'],
+          ],
+        },
+        {
+          title: 'Audit & access',
+          lines: [
+            ['Access checks', '100%'],
+            ['Anomalies', '0'],
+          ],
+        },
+      ],
+    },
+  },
 ]
 
 export function getService(slug) {
@@ -502,7 +870,7 @@ export function getService(slug) {
 }
 
 export const principles = [
-  'AI-led thinking grounded in real-world use cases.',
+  'AI-led and agentic thinking grounded in real-world use cases.',
   'Reliable software engineering and scalable architecture.',
   'Industry-specific understanding rather than one-size-fits-all solutions.',
   'Clear, useful user experiences.',
@@ -511,9 +879,9 @@ export const principles = [
 
 export const process = [
   { title: 'Discover', text: 'Understand the organization, problem, users, data, and requirements.' },
-  { title: 'Design', text: 'Define architecture, model or platform approach, workflows, and user experience.' },
-  { title: 'Develop', text: 'Build the required software, models, integrations, and interfaces.' },
-  { title: 'Deploy', text: 'Integrate solutions into the intended operating environment.' },
+  { title: 'Design', text: 'Define architecture, model or agentic workflow approach, integrations, and user experience.' },
+  { title: 'Develop', text: 'Build the required software, models, autonomous agents, integrations, and interfaces.' },
+  { title: 'Deploy', text: 'Integrate solutions into the intended operating environment with guardrails.' },
   { title: 'Optimize', text: 'Monitor quality, improve performance, and scale responsibly.' },
 ]
 
@@ -522,9 +890,9 @@ export const stack = [
   { layer: 'Backend', items: ['Python FastAPI', 'Node.js'] },
   { layer: 'Database', items: ['PostgreSQL', 'MongoDB'] },
   { layer: 'AI / ML', items: ['Python', 'PyTorch', 'Scikit-learn', 'Model APIs'] },
-  { layer: 'Generative AI', items: ['LLMs', 'Embeddings', 'RAG'] },
+  { layer: 'Agentic & Generative AI', items: ['Autonomous Agents', 'Multi-Agent Workflows', 'LLMs', 'Embeddings & RAG'] },
   { layer: 'Cloud', items: ['AWS', 'Azure', 'Google Cloud'] },
-  { layer: 'Integration', items: ['REST APIs', 'Webhooks', 'WebSockets'] },
+  { layer: 'Integration', items: ['REST APIs', 'Webhooks', 'WebSockets', 'Tool Calling'] },
   { layer: 'Data engineering', items: ['ETL / ELT pipelines', 'Data validation', 'Monitoring'] },
 ]
 
@@ -533,15 +901,15 @@ export const architecture = [
   { layer: 'CMS', text: 'Insights, articles, careers, case studies, and editable marketing content.' },
   { layer: 'Backend API', text: 'Forms, authentication, integrations, and business logic.' },
   {
-    layer: 'Product / AI layer',
-    text: 'EdTech CRM and ERP applications, Governance solutions, AI model services, and Logistics systems.',
+    layer: 'Product / AI & Agent layer',
+    text: 'EdTech CRM and ERP, Governance, AI models and autonomous agents, Logistics, Financial, Supply Chain, and Health systems.',
   },
-  { layer: 'Security and operations', text: 'Identity, permissions, logging, monitoring, backups, and governance.' },
+  { layer: 'Security and operations', text: 'Identity, permissions, agent guardrails, logging, monitoring, backups, and governance.' },
 ]
 
 export const reasons = [
-  { title: 'AI-first, engineering-led', text: 'Models and software are designed together, by the same team.' },
-  { title: 'Defined service architecture', text: 'Four clear areas, each with depth, rather than an unrelated list.' },
+  { title: 'AI-first, engineering-led', text: 'Models, agents, and software are designed together, by the same team.' },
+  { title: 'Defined service architecture', text: 'Seven clear industry and AI areas, each with depth, rather than an unrelated list.' },
   { title: 'Industry and operational context', text: 'Solutions start from how the work actually happens.' },
   { title: 'Customizable and scalable', text: 'Built to fit today and extend as requirements grow.' },
   { title: 'Integrates with existing systems', text: 'Connects to the tools and data you already rely on.' },
@@ -557,18 +925,39 @@ export const projects = [
     approach: 'A CRM and ERP flow that creates the record once and carries it through each stage.',
   },
   {
+    service: 'ai-model',
+    status: 'Concept demonstration',
+    title: 'Multi-agent triage with human-in-the-loop approval gates',
+    problem: 'Support and operations teams spend hours routing tickets and looking up records across disconnected tools.',
+    approach: 'Tool-calling agents grounded in internal docs that draft actions and pause at approval gates before execution.',
+  },
+  {
+    service: 'financial-solutions',
+    status: 'Concept demonstration',
+    title: 'Automated daily settlement reconciliation with anomaly alerts',
+    problem: 'Finance teams spend days matching payment gateway payouts against internal ledger entries.',
+    approach: 'An ingestion and matching pipeline that reconciles settlements automatically and isolates variances for review.',
+  },
+  {
+    service: 'supply-chain',
+    status: 'Concept demonstration',
+    title: 'Demand-driven replenishment across multi-tier suppliers',
+    problem: 'Warehouse stockouts occur when procurement orders lag behind regional demand shifts.',
+    approach: 'Forecasting models linked to supplier lead-time tracking that trigger replenishment recommendations early.',
+  },
+  {
+    service: 'health-solutions',
+    status: 'Concept demonstration',
+    title: 'Connected patient intake and diagnostic report routing',
+    problem: 'Outpatient intake forms and lab reports sit in separate silos, slowing clinical follow-ups.',
+    approach: 'A consent-first intake and lab workflow that routes verified results directly to the care team.',
+  },
+  {
     service: 'governance',
     status: 'Concept demonstration',
     title: 'Grievances with a visible status',
     problem: 'Citizens raise an issue and have no way to see who owns it or when it will be resolved.',
     approach: 'An intake, routing, and resolution workflow with status shared between citizen and department.',
-  },
-  {
-    service: 'ai-model',
-    status: 'Concept demonstration',
-    title: 'An evaluation-first model pipeline',
-    problem: 'Models reach production without a documented view of where they fail.',
-    approach: 'A lifecycle where validation, error analysis, and review gates come before deployment.',
   },
   {
     service: 'logistics',
@@ -580,16 +969,18 @@ export const projects = [
 ]
 
 export const insightTopics = [
+  { service: 'ai-model', title: 'Designing governed agentic AI workflows with human-in-the-loop controls' },
+  { service: 'ai-model', title: 'Evaluation before deployment: a practical model and agent lifecycle' },
+  { service: 'financial-solutions', title: 'Automating ledger reconciliation without losing auditability' },
+  { service: 'supply-chain', title: 'Connecting demand forecasting to supplier lead-time visibility' },
+  { service: 'health-solutions', title: 'Privacy-first clinical workflows and interoperable patient intake' },
   { service: 'edtech', title: 'Why CRM and ERP belong in one education platform' },
   { service: 'governance', title: 'Designing grievance workflows people can trust' },
-  { service: 'governance', title: 'Local-language access in rural digital services' },
-  { service: 'ai-model', title: 'Evaluation before deployment: a practical model lifecycle' },
-  { service: 'ai-model', title: 'When a problem is, and is not, a good fit for a model' },
   { service: 'logistics', title: 'From tracking to visibility in logistics operations' },
 ]
 
 export const roleAreas = [
-  'AI / ML engineering',
+  'AI / ML & agentic engineering',
   'Software development',
   'Data engineering',
   'Product research',
@@ -600,7 +991,11 @@ export const roleAreas = [
 export const faqs = [
   {
     q: 'What does Sofsure do?',
-    a: 'Sofsure is an AI-first technology company. We build intelligent models, enterprise platforms, and connected digital solutions across four services: EdTech, Governance, AI Model, and Logistics.',
+    a: 'Sofsure is an AI-first technology company. We build intelligent models, agentic AI workflows, enterprise platforms, and connected digital solutions across seven services: EdTech, Governance, AI Model, Logistics, Financial Solutions, Supply Chain, and Health Solutions.',
+  },
+  {
+    q: 'Do you build Agentic AI and autonomous agents?',
+    a: 'Yes. Under our AI Model service, we design and deploy goal-directed AI agents, multi-agent orchestration, RAG knowledge pipelines, and tool-calling workflows with strict permission guardrails, trace logging, and human-in-the-loop approval gates.',
   },
   {
     q: 'Are CRM and ERP separate services?',
@@ -612,14 +1007,10 @@ export const faqs = [
   },
   {
     q: 'Do you build custom solutions or provide products?',
-    a: 'Both are part of how we work: custom AI and software, reusable enterprise platforms, and technology applied to defined industry problems. The right model is agreed for each engagement.',
+    a: 'Both are part of how we work: custom AI, agents, and software, reusable enterprise platforms, and technology applied to defined industry problems. The right model is agreed for each engagement.',
   },
   {
-    q: 'How does an engagement start?',
-    a: 'With a conversation. We begin by understanding the organization, the problem, the users, and the data, then propose an approach before any build work starts.',
-  },
-  {
-    q: 'How do you approach security and privacy?',
-    a: 'Product systems use secured backend services, authentication, permissions, monitoring, and controlled data access. We collect only the data a solution needs and keep human oversight in the loop.',
+    q: 'How do you approach security, privacy, and AI safety?',
+    a: 'Product systems use secured backend services, authentication, role-based permissions, audit logging, and controlled data access. For AI models and agents, we enforce tool sandboxing, documented evaluations, and human oversight in the loop.',
   },
 ]

@@ -18,7 +18,7 @@ export function Spotlights() {
         <div
           role="tablist"
           aria-label="Service spotlights"
-          className="grid w-full max-w-4xl grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4"
+          className="grid w-full max-w-5xl grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-4"
         >
           {services.map((item, index) => (
             <button
@@ -29,7 +29,7 @@ export function Spotlights() {
               aria-controls="spotlight-panel"
               onClick={() => setActive(index)}
               className={cn(
-                'flex flex-col gap-3 rounded-md text-left text-xl transition-opacity duration-300',
+                'flex flex-col gap-3 rounded-md text-left text-lg transition-opacity duration-300 md:text-xl',
                 index === active ? 'opacity-100' : 'opacity-50 hover:opacity-80',
               )}
             >

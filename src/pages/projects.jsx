@@ -4,7 +4,8 @@ import { PageHero } from '@/components/page-hero'
 
 const metadata = {
   title: 'Projects',
-  description: 'Concept demonstrations and case studies across EdTech, Governance, AI Model, and Logistics.',
+  description:
+    'Concept demonstrations and case studies across EdTech, Governance, AI Model & Agentic AI, Logistics, Financial Solutions, Supply Chain, and Health Solutions.',
 }
 
 export default function ProjectsPage() {

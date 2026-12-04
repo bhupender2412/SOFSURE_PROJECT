@@ -6,7 +6,8 @@ import { useSearchParams } from 'react-router-dom'
 
 const metadata = {
   title: 'Contact',
-  description: 'Start a conversation with Sofsure about EdTech, Governance, AI Model, or Logistics.',
+  description:
+    'Start a conversation with Sofsure about EdTech, Governance, AI Model & Agentic AI, Logistics, Financial Solutions, Supply Chain, or Health Solutions.',
 }
 
 const steps = [
@@ -25,7 +26,7 @@ export default function ContactPage() {
       <PageHero
         label="Contact"
         title="Have a challenge worth solving?"
-        lede="Tell us what you are working on. Consultation and demo requests for any of our four services start here."
+        lede="Tell us what you are working on. Consultation and demo requests for any of our seven services start here."
       />
       <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 md:grid-cols-[1fr_1.4fr]">
         <div className="flex flex-col gap-6">

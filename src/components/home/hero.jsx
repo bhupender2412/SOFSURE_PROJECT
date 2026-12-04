@@ -27,8 +27,8 @@ export function Hero() {
           style={{ animationDelay: '300ms' }}
           className="animate-fade-up max-w-2xl text-pretty text-lg leading-relaxed text-background/90 md:text-xl"
         >
-          Sofsure builds intelligent models, enterprise platforms, and connected digital solutions that turn complex
-          challenges into meaningful outcomes.
+          Sofsure builds intelligent models, agentic AI workflows, enterprise platforms, and connected digital
+          solutions that turn complex challenges into meaningful outcomes.
         </p>
         <div style={{ animationDelay: '450ms' }} className="animate-fade-up flex flex-wrap justify-center gap-3 pt-3">
           <CtaLink href="/services" variant="light">

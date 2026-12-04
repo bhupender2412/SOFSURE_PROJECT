@@ -8,7 +8,7 @@ import { getService, insightTopics } from '@/lib/site'
 const metadata = {
   title: 'Insights',
   description:
-    'Articles and technical explainers on EdTech, governance technology, AI model development, and logistics systems.',
+    'Articles and technical explainers on EdTech, governance technology, AI models and agentic AI, logistics, financial solutions, supply chain, and health solutions.',
 }
 
 export default function InsightsPage() {
@@ -18,7 +18,7 @@ export default function InsightsPage() {
       <PageHero
         label="Insights"
         title="Useful writing on the systems we build"
-        lede="Technical explainers and practical guides across our four services. These pieces are in preparation and will be published here."
+        lede="Technical explainers and practical guides across our seven services. These pieces are in preparation and will be published here."
         tone="copper"
       />
       <section className="mx-auto w-full max-w-6xl px-6 py-24">

@@ -16,13 +16,13 @@ export function LogoMark({ variant = 'light', className }) {
   )
 }
 
-export function Logo({ variant = 'light', className }) {
+export function Logo({ variant = 'light', className, imgClassName }) {
   return (
     <span className={cn('inline-flex items-center select-none', className)}>
       <img
         src={SOURCES[variant] ?? SOURCES.light}
         alt="sofsure"
-        className="h-8 w-auto object-contain"
+        className={cn('h-11 w-auto object-contain', imgClassName)}
       />
     </span>
   )
