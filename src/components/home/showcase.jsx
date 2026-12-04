@@ -59,9 +59,10 @@ export function Showcase() {
     const rect = el.getBoundingClientRect()
     const docTop = rect.top + window.scrollY
     const vh = window.innerHeight || 1
-    const startOffset = vh * 0.35
-    const totalTravel = Math.max(1, rect.height - vh * 0.85)
-    return { docTop, startOffset, totalTravel }
+    const isDesktop = window.matchMedia('(min-width: 1024px)').matches
+    const startOffset = isDesktop ? vh * 0.35 : vh * 0.42
+    const totalTravel = Math.max(1, isDesktop ? rect.height - vh * 0.85 : rect.height - vh * 0.72)
+    return { docTop, startOffset, totalTravel, isDesktop }
   }, [])
 
   useEffect(() => {
@@ -167,10 +168,10 @@ export function Showcase() {
     <section
       ref={sectionRef}
       id="services"
-      style={{ minHeight: `${services.length * 105}svh` }}
-      className="relative py-12 md:py-16"
+      style={{ '--showcase-runway': `${services.length * 105}svh` }}
+      className="relative min-h-[260svh] py-10 lg:min-h-[var(--showcase-runway)] lg:py-16"
     >
-      <div className="lg:sticky lg:top-[max(4.25rem,calc(50vh-20.5rem))]">
+      <div className="sticky top-16 z-10 lg:top-[max(4.25rem,calc(50vh-20.5rem))]">
         <Reveal className="mx-auto w-full max-w-4xl px-6 text-center">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Our services</p>
           <h2 className="mt-2 text-balance text-2xl font-normal leading-snug tracking-tight md:text-[2.15rem]">
