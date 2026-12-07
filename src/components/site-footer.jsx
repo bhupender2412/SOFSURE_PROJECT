@@ -63,9 +63,9 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="flex h-28 justify-center overflow-hidden md:h-48">
+      <div aria-hidden="true" className="flex h-24 justify-center overflow-hidden pb-6 md:h-36">
         <span className="flex items-center justify-center">
-          <LogoMark variant="light" className="h-28 w-auto opacity-15 md:h-48" />
+          <LogoMark variant="light" className="h-20 w-auto opacity-20 md:h-32" />
         </span>
       </div>
     </footer>
