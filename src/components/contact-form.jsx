@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 const initial = { status: 'idle', errors: {}, values: {} }
 const control =
-  'h-12 w-full rounded-xl border border-input bg-card px-4 text-base transition-colors duration-200 placeholder:text-muted-foreground/70 hover:border-foreground/40 aria-invalid:border-destructive'
+  'h-12 w-full rounded-xl border border-input bg-background/60 px-4 text-base transition-all duration-200 placeholder:text-muted-foreground/70 hover:border-foreground/40 focus:bg-card focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/10 focus-visible:outline-none aria-invalid:border-destructive'
 
 function Field({ id, label, error, optional, children }) {
   return (
@@ -34,10 +34,13 @@ export function ContactForm({ defaultService }) {
   const successRef = useRef(null)
 
   useEffect(() => {
+    if (defaultService) setServiceSlug(defaultService)
+  }, [defaultService])
+
+  useEffect(() => {
     if (state.status === 'success') successRef.current?.scrollIntoView({ block: 'center' })
   }, [state.status])
-  // Submitting through onSubmit instead of `action` keeps what was typed: React resets a form after an
-  // action runs, which would clear the controlled service select whenever validation fails.
+
   const handleSubmit = (event) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
@@ -50,7 +53,7 @@ export function ContactForm({ defaultService }) {
       <div
         ref={successRef}
         role="status"
-        className="animate-swap-in flex flex-col items-start gap-5 rounded-2xl border bg-card p-8"
+        className="animate-swap-in flex flex-col items-start gap-5 rounded-2xl border bg-card p-8 shadow-sm"
       >
         <span className="inline-flex size-12 items-center justify-center rounded-full bg-green text-background">
           <Check className="size-6" aria-hidden="true" />
@@ -71,7 +74,16 @@ export function ContactForm({ defaultService }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5 rounded-2xl border bg-card p-6 md:p-8">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-5 rounded-2xl border bg-card p-6 shadow-sm md:p-8"
+    >
+      <div className="flex items-center justify-between border-b pb-4">
+        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Project inquiry</p>
+        <span className="font-mono text-xs text-muted-foreground">Response within 1–2 business days</span>
+      </div>
+
       {state.status === 'error' && (
         <p role="alert" className="rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {state.message ?? 'Please check the highlighted fields and try again.'}
@@ -84,6 +96,7 @@ export function ContactForm({ defaultService }) {
             id="name"
             name="name"
             autoComplete="name"
+            placeholder="Your full name"
             required
             defaultValue={values.name}
             className={control}
@@ -96,6 +109,7 @@ export function ContactForm({ defaultService }) {
             name="email"
             type="email"
             autoComplete="email"
+            placeholder="you@company.com"
             required
             defaultValue={values.email}
             className={control}
@@ -109,6 +123,7 @@ export function ContactForm({ defaultService }) {
           id="organization"
           name="organization"
           autoComplete="organization"
+          placeholder="Organization name"
           required
           defaultValue={values.organization}
           className={control}
@@ -142,7 +157,7 @@ export function ContactForm({ defaultService }) {
             name="subcategory"
             disabled={!service}
             defaultValue={values.subcategory ?? ''}
-            className={cn(control, 'disabled:opacity-50')}
+            className={cn(control, 'disabled:cursor-not-allowed disabled:opacity-50')}
           >
             <option value="">{service ? 'Any area' : 'Select a service first'}</option>
             {service?.groups.map((group) => (
@@ -182,7 +197,7 @@ export function ContactForm({ defaultService }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="flex items-start gap-3 leading-relaxed">
+        <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
           <input
             type="checkbox"
             name="consent"
@@ -192,7 +207,7 @@ export function ContactForm({ defaultService }) {
           />
           <span>
             I agree that Sofsure may use these details to respond to my inquiry, as described in the{' '}
-            <Link to="/privacy" className="underline">
+            <Link to="/privacy" className="text-foreground underline">
               privacy policy
             </Link>
             .
@@ -208,7 +223,7 @@ export function ContactForm({ defaultService }) {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-foreground px-6 text-base font-medium text-background transition-colors duration-300 hover:bg-foreground/85 disabled:opacity-60"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-foreground px-6 text-base font-medium text-background transition-all duration-300 hover:bg-foreground/85 disabled:opacity-60"
       >
         {pending ? 'Sending…' : 'Send inquiry'}
         <ArrowRight className="size-4" aria-hidden="true" />

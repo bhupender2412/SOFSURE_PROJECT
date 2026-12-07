@@ -8,17 +8,42 @@ export function Reveal({ children, className, delay = 0 }) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
+
+    const checkInView = () => {
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight || document.documentElement.clientHeight
+      if (rect.top <= vh * 0.98 && rect.bottom >= 0) {
+        setVisible(true)
+        return true
+      }
+      return false
+    }
+
+    if (checkInView()) return
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
           setVisible(true)
           observer.disconnect()
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px 0px 0px 0px', threshold: 0.01 },
     )
     observer.observe(el)
-    return () => observer.disconnect()
+
+    const onScroll = () => {
+      if (checkInView()) {
+        observer.disconnect()
+        window.removeEventListener('scroll', onScroll)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   return (

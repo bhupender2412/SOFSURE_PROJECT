@@ -12,9 +12,21 @@ const metadata = {
 }
 
 const model = [
-  { title: 'Build', text: 'Custom AI and software solutions for a specific organization and problem.' },
-  { title: 'Productize', text: 'Reusable enterprise platforms developed for recurring needs.' },
-  { title: 'Apply', text: 'Technology applied to defined industry problems, with context.' },
+  {
+    step: '01',
+    title: 'Build',
+    text: 'Custom AI and software solutions for a specific organization and problem.',
+  },
+  {
+    step: '02',
+    title: 'Productize',
+    text: 'Reusable enterprise platforms developed for recurring needs.',
+  },
+  {
+    step: '03',
+    title: 'Apply',
+    text: 'Technology applied to defined industry problems, with context.',
+  },
 ]
 
 export default function AboutPage() {
@@ -31,22 +43,28 @@ export default function AboutPage() {
         </CtaLink>
       </PageHero>
 
-      <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 md:grid-cols-[1.5fr_1fr]">
-        <Reveal className="flex flex-col gap-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">What we believe</p>
-          <p className="text-balance text-3xl leading-tight tracking-tight md:text-5xl">
-            Technology should do more than digitize existing processes. It should make them intelligent, adaptive, and
-            capable of delivering meaningful outcomes.
-          </p>
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-            We combine artificial intelligence, software engineering, and industry understanding to develop solutions
-            for practical business and societal challenges.
-          </p>
-        </Reveal>
+      <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-24 md:grid-cols-[1.45fr_1fr] md:py-28">
+        <div className="flex flex-col gap-6">
+          <Reveal delay={0}>
+            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">What we believe</p>
+          </Reveal>
+          <Reveal delay={140}>
+            <p className="text-balance text-3xl leading-[1.18] tracking-tight md:text-[2.65rem]">
+              Technology should do more than digitize existing processes. It should make them intelligent, adaptive, and
+              capable of delivering meaningful outcomes.
+            </p>
+          </Reveal>
+          <Reveal delay={280}>
+            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+              We combine artificial intelligence, software engineering, and industry understanding to develop solutions
+              for practical business and societal challenges.
+            </p>
+          </Reveal>
+        </div>
         <ul className="flex flex-col self-end border-t">
           {principles.map((principle, index) => (
             <li key={principle}>
-              <Reveal delay={index * 80} className="border-b py-4 leading-relaxed">
+              <Reveal delay={220 + index * 130} className="border-b py-5 text-base leading-relaxed md:text-lg">
                 {principle}
               </Reveal>
             </li>
@@ -55,14 +73,18 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-muted">
-        <div className="mx-auto w-full max-w-6xl px-6 py-24">
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 md:py-24">
           <Reveal>
             <SectionHeading label="How we work" title="Three ways we deliver" />
           </Reveal>
-          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {model.map((item, index) => (
               <li key={item.title}>
-                <Reveal delay={index * 110} className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-6">
+                <Reveal
+                  delay={index * 110}
+                  className="flex h-full flex-col gap-3 rounded-2xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg md:p-7"
+                >
+                  <span className="font-mono text-xs text-muted-foreground">{item.step}</span>
                   <h3 className="text-2xl font-medium tracking-tight">{item.title}</h3>
                   <p className="leading-relaxed text-muted-foreground">{item.text}</p>
                 </Reveal>

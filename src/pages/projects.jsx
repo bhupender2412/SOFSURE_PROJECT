@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         lede="Each entry is labelled for what it is. Concept demonstrations show how we approach a problem; verified case studies and measured outcomes are added as they are approved for publication."
         tone="green"
       />
-      <section className="mx-auto w-full max-w-6xl px-6 py-24">
+      <section className="mx-auto w-full max-w-6xl px-6 py-20 md:py-28">
         <ProjectCards />
       </section>
     </>
