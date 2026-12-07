@@ -36,7 +36,6 @@ export const tones = ['blue', 'green', 'teal', 'copper', 'amber', 'slate', 'crim
 export const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Technology', href: '/technology' },
-  { label: 'Projects', href: '/projects' },
   { label: 'Insights', href: '/insights' },
   { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
@@ -1006,7 +1005,7 @@ export const process = [
 ]
 
 export const stack = [
-  { layer: 'Frontend', items: ['React', 'TypeScript', 'Tailwind CSS'] },
+  { layer: 'Frontend', items: ['React', 'JavaScript', 'Tailwind CSS'] },
   { layer: 'Backend', items: ['Python FastAPI', 'Node.js'] },
   { layer: 'Database', items: ['PostgreSQL', 'MongoDB'] },
   { layer: 'AI / ML', items: ['Python', 'PyTorch', 'Scikit-learn', 'Model APIs'] },
@@ -1015,6 +1014,309 @@ export const stack = [
   { layer: 'Integration', items: ['REST APIs', 'Webhooks', 'WebSockets', 'Tool Calling'] },
   { layer: 'Data engineering', items: ['ETL / ELT pipelines', 'Data validation', 'Monitoring'] },
 ]
+
+export const stackDetails = {
+  React: {
+    layer: 'Frontend',
+    tagline: 'Component-driven user interfaces for complex operational platforms.',
+    summary:
+      'React powers Sofsure’s interactive dashboards, role-based portals, and multi-step workflows with predictable state management and fast client-side navigation.',
+    useCases: [
+      'Modular admin consoles for EdTech CRM/ERP and Logistics control towers',
+      'Real-time status views, filterable research hubs, and approval queues',
+      'Accessible, keyboard-friendly component systems built for daily operators',
+    ],
+    relatedServices: ['EdTech', 'Media Tech', 'Supply Chain'],
+  },
+  JavaScript: {
+    layer: 'Frontend',
+    tagline: 'Interactive client-side logic, routing, and state behavior for modern web apps.',
+    summary:
+      'JavaScript drives dynamic UI interactions, client-side routing, modal dialogs, and asynchronous API communication across Sofsure’s React and Vite web applications.',
+    useCases: [
+      'Interactive UI state, scroll-linked transitions, and accessible modals in React + Vite',
+      'Client-side API calls, form handling, and real-time status updates',
+      'Rapid iteration across frontend components and full-stack web workflows',
+    ],
+    relatedServices: ['EdTech', 'Governance', 'Media Tech'],
+  },
+  'Tailwind CSS': {
+    layer: 'Frontend',
+    tagline: 'Utility-first styling for consistent, responsive design systems.',
+    summary:
+      'Tailwind CSS enforces cohesive spacing, typography, and contrast tokens across desktop control rooms and mobile field interfaces without bloated stylesheets.',
+    useCases: [
+      'Responsive layouts that adapt cleanly from wide dashboards to mobile devices',
+      'Consistent card, badge, and form primitives across all Sofsure products',
+      'Accessible focus states and reduced-motion support out of the box',
+    ],
+    relatedServices: ['Governance', 'EdTech', 'Health Solutions'],
+  },
+  'Python FastAPI': {
+    layer: 'Backend',
+    tagline: 'High-throughput async APIs tightly integrated with Python AI pipelines.',
+    summary:
+      'FastAPI serves as our primary backend framework when applications need low-latency REST endpoints alongside machine learning models, RAG retrieval, and agent orchestration.',
+    useCases: [
+      'Automatic OpenAPI schema validation and typed request/response contracts',
+      'Direct integration with PyTorch, Scikit-learn, and LLM tool-calling workers',
+      'High-concurrency async endpoints for intake, careers, and operational workflows',
+    ],
+    relatedServices: ['AI Model', 'Health Solutions', 'Financial Solutions'],
+  },
+  'Node.js': {
+    layer: 'Backend',
+    tagline: 'Event-driven backend services for real-time feeds and integrations.',
+    summary:
+      'Node.js handles I/O-heavy services, scheduled feed polling, webhook ingestion, and real-time operational updates across connected enterprise systems.',
+    useCases: [
+      'Automated RSS/press feed aggregation and scheduled archival pipelines',
+      'Webhook listeners and event dispatchers for logistics and commerce',
+      'Lightweight API gateways and third-party service connectors',
+    ],
+    relatedServices: ['Media Tech', 'Logistics', 'Governance'],
+  },
+  PostgreSQL: {
+    layer: 'Database',
+    tagline: 'ACID-compliant relational storage for structured business and audit records.',
+    summary:
+      'PostgreSQL anchors systems where transactional integrity, complex queries, and strict audit trails are non-negotiable—from student ledgers to clinical and financial records.',
+    useCases: [
+      'Multi-entity financial ledgers, reconciliation logs, and maker-checker history',
+      'Relational student, fee, attendance, and staff records in EdTech ERP',
+      'Indexed press archives, metadata filtering, and vector similarity search',
+    ],
+    relatedServices: ['Financial Solutions', 'EdTech', 'Health Solutions'],
+  },
+  MongoDB: {
+    layer: 'Database',
+    tagline: 'Flexible document storage for evolving schemas and unstructured payloads.',
+    summary:
+      'MongoDB stores heterogeneous records, dynamic form submissions, and semi-structured ingestion payloads where schemas vary across sources.',
+    useCases: [
+      'Multi-source news clippings, JSON archives, and raw feed snapshots',
+      'Configurable intake forms and custom tenant metadata fields',
+      'Rapid prototyping of document-centric full-stack applications',
+    ],
+    relatedServices: ['Media Tech', 'Governance', 'Supply Chain'],
+  },
+  Python: {
+    layer: 'AI / ML',
+    tagline: 'Core language for data science, model training, and backend AI services.',
+    summary:
+      'Python unifies our data preparation, experimentation, evaluation scripts, and production inference APIs in a single ecosystem.',
+    useCases: [
+      'Feature engineering, statistical validation, and error-analysis pipelines',
+      'OCR post-processing, entity extraction, and multilingual text normalization',
+      'Shared libraries across training notebooks and FastAPI inference endpoints',
+    ],
+    relatedServices: ['AI Model', 'Media Tech', 'Supply Chain'],
+  },
+  PyTorch: {
+    layer: 'AI / ML',
+    tagline: 'Deep learning framework for custom neural models and fine-tuning.',
+    summary:
+      'PyTorch supports custom model architectures, domain-specific fine-tuning, and representation learning when off-the-shelf models fall short.',
+    useCases: [
+      'Custom NLP classifiers and domain-adapted text encoders',
+      'Medical triage prioritization and specialized vision/document models',
+      'Reproducible training runs with held-out validation benchmarks',
+    ],
+    relatedServices: ['AI Model', 'Health Solutions'],
+  },
+  'Scikit-learn': {
+    layer: 'AI / ML',
+    tagline: 'Fast, interpretable tabular ML for forecasting and anomaly scoring.',
+    summary:
+      'Scikit-learn delivers transparent, low-latency baselines and production models for structured tabular data where explainability matters.',
+    useCases: [
+      'Demand forecasting and safety-stock estimation across supply networks',
+      'Transaction anomaly detection and credit risk scoring with clear feature weights',
+      'Rapid feasibility benchmarks before scaling to heavier architectures',
+    ],
+    relatedServices: ['Supply Chain', 'Financial Solutions', 'Logistics'],
+  },
+  'Model APIs': {
+    layer: 'AI / ML',
+    tagline: 'Versioned, governed inference endpoints with fallback and latency budgets.',
+    summary:
+      'Model APIs decouple AI capabilities from application code, enforcing strict input/output contracts, rate limits, and graceful fallbacks.',
+    useCases: [
+      'Zero-downtime model version rollouts and shadow evaluation',
+      'Unified gateway across hosted foundation models and self-hosted weights',
+      'Token, latency, and confidence tracking per request',
+    ],
+    relatedServices: ['AI Model', 'EdTech', 'Governance'],
+  },
+  'Autonomous Agents': {
+    layer: 'Agentic & Generative AI',
+    tagline: 'Goal-directed systems that plan steps, verify context, and execute safely.',
+    summary:
+      'Autonomous agents break complex operational requests into verifiable sub-tasks, gathering context from approved tools while pausing at human approval gates for sensitive actions.',
+    useCases: [
+      'Support and grievance triage agents that classify, look up records, and draft responses',
+      'Research assistants that compile source-cited briefs from indexed archives',
+      'Scoped sandbox permissions with full step-by-step trace logs',
+    ],
+    relatedServices: ['AI Model', 'Governance', 'Media Tech'],
+  },
+  'Multi-Agent Workflows': {
+    layer: 'Agentic & Generative AI',
+    tagline: 'Specialized agents collaborating with clear role boundaries and handoffs.',
+    summary:
+      'Multi-agent workflows split retrieval, verification, drafting, and policy checking across dedicated agents so no single prompt carries unchecked responsibility.',
+    useCases: [
+      'Planner, researcher, and verifier pipelines for policy and press analysis',
+      'Exception-handling workflows across procurement, dispatch, and finance',
+      'Deterministic state machines governing agent-to-agent handoffs',
+    ],
+    relatedServices: ['AI Model', 'Supply Chain', 'Financial Solutions'],
+  },
+  LLMs: {
+    layer: 'Agentic & Generative AI',
+    tagline: 'Language models applied with structured outputs and evaluation guardrails.',
+    summary:
+      'Large language models power summarization, structured extraction, and multilingual assistance—constrained by JSON schemas and grounded in verified records.',
+    useCases: [
+      'Clinical note summarization and structured coding suggestions for review',
+      'Multilingual citizen query understanding and civic service routing',
+      'Automated extraction from invoices, KYC documents, and press clippings',
+    ],
+    relatedServices: ['AI Model', 'Health Solutions', 'Governance'],
+  },
+  'Embeddings & RAG': {
+    layer: 'Agentic & Generative AI',
+    tagline: 'Semantic retrieval that grounds AI responses in verifiable internal sources.',
+    summary:
+      'Embeddings and Retrieval-Augmented Generation index institutional documents, policies, and archives so answers cite exact source passages rather than guessing.',
+    useCases: [
+      'Searchable newspaper and legislative archives with source-linked citations',
+      'Internal SOP and policy lookup for operations and support teams',
+      'Hybrid keyword + vector retrieval for high-precision recall',
+    ],
+    relatedServices: ['Media Tech', 'AI Model', 'EdTech'],
+  },
+  AWS: {
+    layer: 'Cloud',
+    tagline: 'Managed compute, storage, and networking for scalable production workloads.',
+    summary:
+      'AWS provides isolated VPC environments, managed PostgreSQL instances, object storage, and container orchestration for enterprise deployments.',
+    useCases: [
+      'Isolated client environments with IAM least-privilege policies',
+      'Automated backups, encrypted storage, and multi-AZ availability',
+      'Containerized FastAPI and Node.js service deployments',
+    ],
+    relatedServices: ['Financial Solutions', 'Supply Chain', 'Logistics'],
+  },
+  Azure: {
+    layer: 'Cloud',
+    tagline: 'Enterprise cloud infrastructure aligned with institutional compliance needs.',
+    summary:
+      'Azure supports organizations operating within Microsoft enterprise ecosystems, identity directories, and regional data-residency requirements.',
+    useCases: [
+      'SSO integration with institutional and enterprise identity providers',
+      'Managed relational databases and private network endpoints',
+      'Compliant hosting for healthcare and public-sector workloads',
+    ],
+    relatedServices: ['Health Solutions', 'Governance', 'EdTech'],
+  },
+  'Google Cloud': {
+    layer: 'Cloud',
+    tagline: 'Cloud runtime and data infrastructure for AI and analytics workloads.',
+    summary:
+      'Google Cloud supports containerized web services, scheduled data pipelines, and scalable analytics across modern cloud-native stacks.',
+    useCases: [
+      'Serverless container execution for variable traffic workloads',
+      'Analytics warehouses and scheduled ETL job orchestration',
+      'Fast global edge delivery for public-facing web platforms',
+    ],
+    relatedServices: ['AI Model', 'Media Tech', 'EdTech'],
+  },
+  'REST APIs': {
+    layer: 'Integration',
+    tagline: 'Clean, versioned HTTP interfaces connecting internal and external systems.',
+    summary:
+      'REST APIs expose predictable resource endpoints with token authentication, role permissions, and clear error codes so existing ERPs and portals connect cleanly.',
+    useCases: [
+      'Integrating admissions CRM with institutional fee and LMS platforms',
+      'Connecting supplier portals and warehouse systems to central control towers',
+      'Documented API contracts for partner and mobile clients',
+    ],
+    relatedServices: ['EdTech', 'Supply Chain', 'Governance'],
+  },
+  Webhooks: {
+    layer: 'Integration',
+    tagline: 'Event-driven push notifications across payment, logistics, and CRM tools.',
+    summary:
+      'Webhooks eliminate polling delays by notifying downstream services the moment a payment settles, a shipment updates, or a form is submitted.',
+    useCases: [
+      'Instant payment gateway settlement triggers for ledger reconciliation',
+      'Real-time exception alerts when a consignment misses a checkpoint',
+      'Signature verification and idempotent retry handling',
+    ],
+    relatedServices: ['Financial Solutions', 'Logistics', 'EdTech'],
+  },
+  WebSockets: {
+    layer: 'Integration',
+    tagline: 'Bi-directional live channels for tracking boards and collaborative views.',
+    summary:
+      'WebSockets keep operational dashboards and live tracking views synchronized without manual page refreshes.',
+    useCases: [
+      'Live fleet and consignment status boards in logistics operations',
+      'Streaming agent execution steps and progress states to operators',
+      'Instant queue updates for dispatch and service desks',
+    ],
+    relatedServices: ['Logistics', 'AI Model', 'Health Solutions'],
+  },
+  'Tool Calling': {
+    layer: 'Integration',
+    tagline: 'Typed function interfaces letting AI agents query and act safely.',
+    summary:
+      'Tool calling binds LLM agents to strictly typed, permission-checked backend functions rather than unrestricted database or shell access.',
+    useCases: [
+      'Read-only lookup tools for tickets, orders, and archived articles',
+      'Write actions gated behind human confirmation before execution',
+      'Full audit logging of every tool argument and response payload',
+    ],
+    relatedServices: ['AI Model', 'Financial Solutions', 'Governance'],
+  },
+  'ETL / ELT pipelines': {
+    layer: 'Data engineering',
+    tagline: 'Automated ingestion, cleaning, and transformation across fragmented sources.',
+    summary:
+      'ETL/ELT pipelines pull records from spreadsheets, RSS feeds, ERPs, and operational databases into clean, analysis-ready tables.',
+    useCases: [
+      'Scheduled multi-source press ingestion and deduplication pipelines',
+      'Normalizing multi-vendor inventory and shipment feeds',
+      'Incremental loads with idempotent retries and lineage tracking',
+    ],
+    relatedServices: ['Media Tech', 'Supply Chain', 'Financial Solutions'],
+  },
+  'Data validation': {
+    layer: 'Data engineering',
+    tagline: 'Schema, completeness, and anomaly checks before data enters downstream systems.',
+    summary:
+      'Data validation catches malformed records, missing fields, and silent schema drift at ingestion time before they corrupt reports or models.',
+    useCases: [
+      'Strict schema checks on financial batches and clinical intake payloads',
+      'Quarantining anomalous rows for operator review without halting pipelines',
+      'Pre-training dataset quality gates for AI models',
+    ],
+    relatedServices: ['Financial Solutions', 'Health Solutions', 'AI Model'],
+  },
+  Monitoring: {
+    layer: 'Data engineering',
+    tagline: 'Continuous visibility into system health, pipeline freshness, and model drift.',
+    summary:
+      'Monitoring tracks API latency, pipeline completion, data freshness, and AI evaluation metrics so teams catch degradation before users feel it.',
+    useCases: [
+      'Alerting on stale feed ingestion, failed jobs, or rising error rates',
+      'Tracking AI drift, tool-call validity, and human-override frequency',
+      'Structured audit logs for operational and compliance reviews',
+    ],
+    relatedServices: ['AI Model', 'Logistics', 'Financial Solutions'],
+  },
+}
 
 export const architecture = [
   { layer: 'Public website', text: 'Responsive frontend, navigation, service pages, content, and lead capture.' },
@@ -1036,65 +1338,6 @@ export const reasons = [
   { title: 'Useful, measurable outcomes', text: 'Success is defined up front and reviewed honestly.' },
 ]
 
-export const projects = [
-  {
-    service: 'edtech',
-    status: 'Concept demonstration',
-    title: 'One student record from enquiry to enrolment',
-    problem: 'Admissions teams re-enter the same learner details across enquiry, application, and fee systems.',
-    approach: 'A CRM and ERP flow that creates the record once and carries it through each stage.',
-  },
-  {
-    service: 'ai-model',
-    status: 'Concept demonstration',
-    title: 'Multi-agent triage with human-in-the-loop approval gates',
-    problem: 'Support and operations teams spend hours routing tickets and looking up records across disconnected tools.',
-    approach: 'Tool-calling agents grounded in internal docs that draft actions and pause at approval gates before execution.',
-  },
-  {
-    service: 'financial-solutions',
-    status: 'Concept demonstration',
-    title: 'Automated daily settlement reconciliation with anomaly alerts',
-    problem: 'Finance teams spend days matching payment gateway payouts against internal ledger entries.',
-    approach: 'An ingestion and matching pipeline that reconciles settlements automatically and isolates variances for review.',
-  },
-  {
-    service: 'supply-chain',
-    status: 'Concept demonstration',
-    title: 'Demand-driven replenishment across multi-tier suppliers',
-    problem: 'Warehouse stockouts occur when procurement orders lag behind regional demand shifts.',
-    approach: 'Forecasting models linked to supplier lead-time tracking that trigger replenishment recommendations early.',
-  },
-  {
-    service: 'health-solutions',
-    status: 'Concept demonstration',
-    title: 'Connected patient intake and diagnostic report routing',
-    problem: 'Outpatient intake forms and lab reports sit in separate silos, slowing clinical follow-ups.',
-    approach: 'A consent-first intake and lab workflow that routes verified results directly to the care team.',
-  },
-  {
-    service: 'media-tech',
-    status: 'Concept demonstration',
-    title: 'Searchable newspaper & political coverage intelligence',
-    problem: 'Research teams spend hours digging through press clippings and regional coverage to track policy and political issues.',
-    approach: 'Structured press indexing and topic/entity grouping with source citations and exportable research summaries.',
-  },
-  {
-    service: 'governance',
-    status: 'Concept demonstration',
-    title: 'Grievances with a visible status',
-    problem: 'Citizens raise an issue and have no way to see who owns it or when it will be resolved.',
-    approach: 'An intake, routing, and resolution workflow with status shared between citizen and department.',
-  },
-  {
-    service: 'logistics',
-    status: 'Concept demonstration',
-    title: 'Exceptions surfaced before the customer calls',
-    problem: 'Delays are discovered at delivery time, when it is too late to act.',
-    approach: 'Live consignment tracking with alerts routed to dispatch as soon as a shipment slips.',
-  },
-]
-
 export const insightTopics = [
   { service: 'ai-model', title: 'Designing governed agentic AI workflows with human-in-the-loop controls' },
   { service: 'ai-model', title: 'Evaluation before deployment: a practical model and agent lifecycle' },
@@ -1108,12 +1351,81 @@ export const insightTopics = [
 ]
 
 export const roleAreas = [
-  'AI / ML & agentic engineering',
-  'Software development',
-  'Data engineering',
-  'Product research & political/media analysis',
-  'UI / UX design',
-  'Business analysis',
+  {
+    title: 'AI / ML & agentic engineering',
+    status: 'Internship · 3–6 months',
+    stipend: '₹10,000 / month',
+    duration: '3–6 months',
+    location: 'Panchkula (On-site / Hybrid)',
+    overview:
+      'Build, evaluate, and deploy predictive models, RAG pipelines, and tool-calling multi-agent workflows with human-in-the-loop guardrails.',
+    requirements: [
+      'Strong Python fundamentals and experience with PyTorch, Scikit-learn, or LLM orchestration frameworks.',
+      'Understanding of embeddings, vector retrieval (RAG), prompt evaluation, and structured tool calling.',
+      'Familiarity with REST APIs (FastAPI) and basic SQL/NoSQL data stores.',
+      'Ability to benchmark accuracy, latency, and failure modes systematically.',
+    ],
+  },
+  {
+    title: 'Software development',
+    status: 'Internship · 3–6 months',
+    stipend: '₹10,000 / month',
+    duration: '3–6 months',
+    location: 'Panchkula (On-site / Hybrid)',
+    overview:
+      'Design and ship reliable backend services, APIs, data pipelines, and core application logic across Sofsure platforms.',
+    requirements: [
+      'Solid grasp of data structures, algorithms, and clean modular code in Python, Node.js, or TypeScript.',
+      'Experience designing REST APIs, authentication/RBAC, and relational or document schemas (PostgreSQL, MongoDB).',
+      'Comfort with Git workflows, debugging, automated testing, and writing maintainable documentation.',
+      'Focus on reliability, edge-case handling, and clear system boundaries.',
+    ],
+  },
+  {
+    title: 'Full stack development',
+    status: 'Internship · 3–6 months',
+    stipend: '₹10,000 / month',
+    duration: '3–6 months',
+    location: 'Panchkula (On-site / Hybrid)',
+    overview:
+      'Build end-to-end web applications from responsive React interfaces to FastAPI/Node.js backends and database integrations.',
+    requirements: [
+      'Hands-on experience with React, modern JavaScript/TypeScript, and Tailwind CSS.',
+      'Ability to build and integrate RESTful APIs using Node.js/Express or Python FastAPI with PostgreSQL/MongoDB.',
+      'Attention to responsive layouts, accessibility, state management, and fast page performance.',
+      'Portfolio or GitHub projects demonstrating full-stack architecture and deployment.',
+    ],
+  },
+  {
+    title: 'UI / UX design',
+    status: 'Internship · 3–6 months',
+    stipend: '₹10,000 / month',
+    duration: '3–6 months',
+    location: 'Panchkula (On-site / Hybrid)',
+    overview:
+      'Craft clear, accessible interfaces, component systems, and multi-step operational workflows for AI and enterprise products.',
+    requirements: [
+      'Strong command of Figma, typography, spacing systems, and interactive prototyping.',
+      'Ability to turn complex operational or AI workflows into clean, low-friction user journeys.',
+      'Understanding of responsive web patterns, WCAG contrast standards, and developer handoff.',
+      'Portfolio showcasing real product interfaces, wireframes, or design systems.',
+    ],
+  },
+  {
+    title: 'Business analysis',
+    status: 'Internship · 3–6 months',
+    stipend: '₹10,000 / month',
+    duration: '3–6 months',
+    location: 'Panchkula (On-site / Hybrid)',
+    overview:
+      'Translate stakeholder requirements into clear product specifications, process flows, and measurable delivery milestones.',
+    requirements: [
+      'Strong analytical, structured writing, and stakeholder communication skills.',
+      'Ability to map operational workflows, write user stories, and define acceptance criteria.',
+      'Comfort working with spreadsheets, basic SQL/data analysis, and product documentation tools.',
+      'Curiosity about enterprise software, EdTech, Civic Tech, and applied AI use cases.',
+    ],
+  },
 ]
 
 export const faqs = [
@@ -1146,3 +1458,96 @@ export const faqs = [
     a: 'Product systems use secured backend services, authentication, role-based permissions, audit logging, and controlled data access. For AI models and agents, we enforce tool sandboxing, documented evaluations, and human oversight in the loop.',
   },
 ]
+
+export const insightDetails = {
+  'Designing governed agentic AI workflows with human-in-the-loop controls': {
+    readTime: '6 min outline',
+    summary:
+      'How to structure multi-step AI agents with scoped tool permissions, deterministic state handoffs, and explicit human approval gates before high-impact actions execute.',
+    takeaways: [
+      'Separating read/retrieval steps from write or external state-changing actions.',
+      'Designing clear approval payloads so reviewers have full context without bottlenecking routine work.',
+      'Logging every agent step, tool call, and override for auditability.',
+    ],
+  },
+  'Evaluation before deployment: a practical model and agent lifecycle': {
+    readTime: '5 min outline',
+    summary:
+      'A pragmatic approach to testing models and agents against realistic edge cases, failure modes, and latency/cost budgets before moving to production.',
+    takeaways: [
+      'Building task-specific evaluation sets that mirror real operational inputs and exceptions.',
+      'Measuring tool-call validity, grounding accuracy, and fallback behavior—not just single-metric scores.',
+      'Setting release gates and post-deployment drift/error monitoring.',
+    ],
+  },
+  'Structuring newspaper archives and political research with verifiable sources': {
+    readTime: '5 min outline',
+    summary:
+      'Turning press clippings, editions, and regional coverage into searchable, entity-linked research records where every claim traces back to a verifiable source.',
+    takeaways: [
+      'Normalizing OCR text, publication dates, editions, and regional metadata.',
+      'Linking entities, constituencies, policies, and narratives across outlets.',
+      'Preserving exact source citations for exportable briefs and reports.',
+    ],
+  },
+  'Automating ledger reconciliation without losing auditability': {
+    readTime: '6 min outline',
+    summary:
+      'Matching settlements, invoices, and bank feeds automatically while isolating exceptions and preserving immutable audit trails for finance and compliance teams.',
+    takeaways: [
+      'Deterministic matching rules paired with tolerance thresholds and variance flags.',
+      'Maker-checker approval flows for manual adjustments and exception resolution.',
+      'Immutable change logs and clear cash/receivables visibility.',
+    ],
+  },
+  'Connecting demand forecasting to supplier lead-time visibility': {
+    readTime: '5 min outline',
+    summary:
+      'Linking demand signals and safety-stock rules with supplier lead times and open purchase orders so replenishment happens before stockouts hit.',
+    takeaways: [
+      'Why static reorder points fail when supplier lead times drift.',
+      'Surfacing PO delays, safety-stock pressure, and allocation trade-offs early.',
+      'Aligning planning forecasts with procurement and warehouse execution.',
+    ],
+  },
+  'Privacy-first clinical workflows and interoperable patient intake': {
+    readTime: '6 min outline',
+    summary:
+      'Designing patient intake, appointment, and diagnostic workflows around consent, role-based access, auditability, and healthcare data standards.',
+    takeaways: [
+      'Capturing consent and structured intake data cleanly before care handoffs.',
+      'Enforcing least-privilege access, encryption, and full access audit trails.',
+      'Connecting intake, diagnostics, and follow-up loops without fragmented silos.',
+    ],
+  },
+  'Why CRM and ERP belong in one education platform': {
+    readTime: '4 min outline',
+    summary:
+      'Eliminating duplicate data entry and disconnected reporting by connecting admissions and learner engagement with institutional ERP operations.',
+    takeaways: [
+      'Carrying a single learner record from initial enquiry through enrolment and active study.',
+      'Aligning admissions communication with fees, attendance, timetables, and records.',
+      'Giving leadership a unified operational view across teams.',
+    ],
+  },
+  'Designing grievance workflows people can trust': {
+    readTime: '5 min outline',
+    summary:
+      'Building citizen and service-request workflows with clear routing, transparent status tracking, and accessible channels.',
+    takeaways: [
+      'Reducing friction at intake, including local-language and mobile-friendly access.',
+      'Routing cases to accountable owners with visible progress stages.',
+      'Tracking resolution times and recurring issues across wards or programs.',
+    ],
+  },
+  'From tracking to visibility in logistics operations': {
+    readTime: '5 min outline',
+    summary:
+      'Moving beyond static GPS or status pings to proactive exception alerts across fleet, dispatch, and warehouse handoffs.',
+    takeaways: [
+      'Detecting schedule slippages early rather than discovering delays at delivery.',
+      'Connecting route plans, dispatch boards, and exception queues.',
+      'Giving teams actionable alerts without alert fatigue.',
+    ],
+  },
+}

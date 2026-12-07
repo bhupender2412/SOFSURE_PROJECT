@@ -7,7 +7,6 @@ import HomePage from '@/pages/home'
 import InsightsPage from '@/pages/insights'
 import NotFoundPage from '@/pages/not-found'
 import PrivacyPage from '@/pages/privacy'
-import ProjectsPage from '@/pages/projects'
 import ServicePage from '@/pages/service-detail'
 import ServicesPage from '@/pages/services'
 import TechnologyPage from '@/pages/technology'
@@ -23,7 +22,6 @@ export default function App() {
         <Route path="contact" element={<ContactPage />} />
         <Route path="insights" element={<InsightsPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
-        <Route path="projects" element={<ProjectsPage />} />
         <Route path="services" element={<ServicesPage />} />
         <Route path="services/:slug" element={<ServicePage />} />
         <Route path="technology" element={<TechnologyPage />} />

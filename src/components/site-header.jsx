@@ -6,6 +6,9 @@ import { ServiceIcon } from '@/components/service-icon'
 import { navLinks, services } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
+const headerLinks = navLinks.filter((link) => link.href !== '/contact')
+const mobileCompanyLinks = navLinks
+
 export function SiteHeader() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
@@ -33,7 +36,9 @@ export function SiteHeader() {
     setMega(false)
     setMobile(false)
   }
+
   const solid = scrolled || mega || mobile
+
   const linkClass = (href) =>
     cn(
       'rounded-lg px-4 py-2 text-base whitespace-nowrap transition-colors duration-300',
@@ -49,17 +54,17 @@ export function SiteHeader() {
         solid ? 'bg-background/85 text-foreground backdrop-blur-xl' : 'text-background',
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Link
           to="/"
           onClick={close}
           aria-label="Sofsure home"
-          className="mr-4 inline-flex shrink-0 items-center self-center rounded-lg"
+          className="inline-flex shrink-0 items-center justify-self-start self-center rounded-lg"
         >
-          <Logo variant={solid ? 'light' : 'dark'} className="scale-110 origin-left md:scale-125" />
+          <Logo variant={solid ? 'light' : 'dark'} className="origin-left scale-110 md:scale-125" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center lg:flex">
+        <nav aria-label="Primary" className="hidden items-center justify-self-center lg:flex">
           <Link to="/about" onClick={close} className={linkClass('/about')}>
             About
           </Link>
@@ -74,14 +79,14 @@ export function SiteHeader() {
             Services
             <ChevronDown className={cn('size-4 transition-transform duration-300', mega && 'rotate-180')} />
           </button>
-          {navLinks.slice(1, 5).map((link) => (
+          {headerLinks.slice(1).map((link) => (
             <Link key={link.href} to={link.href} onClick={close} className={linkClass(link.href)}>
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center justify-self-end gap-2">
           <Link
             to="/contact"
             onClick={close}
@@ -102,7 +107,7 @@ export function SiteHeader() {
             onClick={() => setMobile((open) => !open)}
             className="inline-flex size-10 items-center justify-center rounded-lg lg:hidden"
           >
-            {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
+            {mobile ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -110,7 +115,7 @@ export function SiteHeader() {
       <div
         id="services-menu"
         className={cn(
-          'absolute inset-x-0 top-16 max-h-[calc(100svh-4rem)] overflow-y-auto border-y bg-background/95 backdrop-blur-xl',
+          'absolute inset-x-0 top-16 max-h-[calc(100svh-4rem)] overflow-y-auto border-y bg-background/95 text-foreground backdrop-blur-xl',
           mega ? 'hidden lg:block' : 'hidden',
         )}
       >
@@ -121,7 +126,7 @@ export function SiteHeader() {
               to={`/services/${service.slug}`}
               onClick={close}
               style={{ animationDelay: `${index * 45}ms` }}
-              className="animate-swap-in group flex flex-col gap-2.5 rounded-xl border bg-card p-4 transition-shadow duration-300 hover:shadow-lg"
+              className="group animate-swap-in flex flex-col gap-2.5 rounded-xl border bg-card p-4 transition-shadow duration-300 hover:shadow-lg"
             >
               <div className="flex items-center gap-3">
                 <ServiceIcon slug={service.slug} tone={service.tone} />
@@ -143,7 +148,11 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div id="mobile-menu" hidden={!mobile} className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t lg:hidden">
+      <div
+        id="mobile-menu"
+        hidden={!mobile}
+        className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t bg-background/95 text-foreground backdrop-blur-xl lg:hidden"
+      >
         <nav aria-label="Mobile" className="flex flex-col gap-1 px-6 py-6">
           <p className="px-2 pb-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">Services</p>
           {services.map((service) => (
@@ -158,7 +167,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <p className="px-2 pb-1 pt-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">Company</p>
-          {navLinks.map((link) => (
+          {mobileCompanyLinks.map((link) => (
             <Link
               key={link.href}
               to={link.href}
