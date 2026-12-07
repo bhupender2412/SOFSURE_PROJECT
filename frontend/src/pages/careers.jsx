@@ -25,11 +25,15 @@ function RoleModal({ role, onClose }) {
   const closeBtnRef = useRef(null)
   const [form, setForm] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (!role) return
     setForm(initialForm)
     setSubmitted(false)
+    setSubmitting(false)
+    setError('')
 
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -56,9 +60,40 @@ function RoleModal({ role, onClose }) {
     setForm((prev) => ({ ...prev, resume: file }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setError('')
+
+    try {
+      const payload = new FormData()
+      payload.append('role', role.title)
+      payload.append('name', form.name)
+      payload.append('email', form.email)
+      payload.append('phone', form.phone)
+      payload.append('portfolio', form.portfolio)
+      payload.append('note', form.note)
+      if (form.resume) {
+        payload.append('resume', form.resume)
+      }
+
+      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const response = await fetch(`${apiBase}/api/careers/apply`, {
+        method: 'POST',
+        body: payload,
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        throw new Error(data.message || 'Failed to submit application. Please try again.')
+      }
+
+      setSubmitted(true)
+    } catch (err) {
+      setError(err.message || 'Something went wrong while submitting.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return createPortal(
@@ -161,6 +196,12 @@ function RoleModal({ role, onClose }) {
                   Apply for this role
                 </h3>
 
+                {error && (
+                  <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600">
+                    {error}
+                  </p>
+                )}
+
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="flex flex-col gap-1.5 text-sm">
                     <span className="font-medium">Full name *</span>
@@ -241,16 +282,18 @@ function RoleModal({ role, onClose }) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-muted"
+                    disabled={submitting}
+                    className="inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
+                    disabled={submitting}
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85 disabled:opacity-50"
                   >
-                    Submit application
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    {submitting ? 'Submitting...' : 'Submit application'}
+                    {!submitting && <ArrowRight className="size-4" aria-hidden="true" />}
                   </button>
                 </div>
               </form>

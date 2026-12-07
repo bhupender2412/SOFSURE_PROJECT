@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, Clock, Lightbu
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { PageHero, SectionHeading } from '@/components/page-hero'
+import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { ServiceIcon } from '@/components/service-icon'
 import { getService, insightDetails, insightTopics, services, toneText } from '@/lib/site'
@@ -146,11 +146,15 @@ function SuggestTopicModal({ open, onClose }) {
   const closeBtnRef = useRef(null)
   const [form, setForm] = useState(initialSuggestion)
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (!open) return
     setForm(initialSuggestion)
     setSubmitted(false)
+    setSubmitting(false)
+    setError('')
 
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -172,9 +176,30 @@ function SuggestTopicModal({ open, onClose }) {
     setForm((prev) => ({ ...prev, [field]: event.target.value }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
-    setSubmitted(true)
+    setSubmitting(true)
+    setError('')
+
+    try {
+      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+      const response = await fetch(`${apiBase}/api/insights/suggest`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        throw new Error(data.message || 'Could not submit topic suggestion.')
+      }
+
+      setSubmitted(true)
+    } catch (err) {
+      setError(err.message || 'Something went wrong while submitting.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return createPortal(
@@ -233,6 +258,12 @@ function SuggestTopicModal({ open, onClose }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              {error && (
+                <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600">
+                  {error}
+                </p>
+              )}
+
               <label className="flex flex-col gap-1.5 text-sm">
                 <span className="font-medium">Topic or question *</span>
                 <input
@@ -286,16 +317,18 @@ function SuggestTopicModal({ open, onClose }) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-muted"
+                  disabled={submitting}
+                  className="inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
+                  disabled={submitting}
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85 disabled:opacity-50"
                 >
-                  Send suggestion
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  {submitting ? 'Sending...' : 'Send suggestion'}
+                  {!submitting && <ArrowRight className="size-4" aria-hidden="true" />}
                 </button>
               </div>
             </form>

@@ -1,13 +1,84 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { startTransition, useActionState, useEffect, useRef, useState } from 'react'
-import { submitInquiry } from '@/lib/contact'
 import { services } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const initial = { status: 'idle', errors: {}, values: {} }
 const control =
   'h-12 w-full rounded-xl border border-input bg-background/60 px-4 text-base transition-all duration-200 placeholder:text-muted-foreground/70 hover:border-foreground/40 focus:bg-card focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/10 focus-visible:outline-none aria-invalid:border-destructive'
+
+async function postContactInquiry(_prevState, formData) {
+  const values = {
+    name: String(formData.get('name') ?? '').trim(),
+    email: String(formData.get('email') ?? '').trim(),
+    organization: String(formData.get('organization') ?? '').trim(),
+    service: String(formData.get('service') ?? '').trim(),
+    subcategory: String(formData.get('subcategory') ?? '').trim(),
+    summary: String(formData.get('summary') ?? '').trim(),
+    timeline: String(formData.get('timeline') ?? '').trim(),
+    website: String(formData.get('website') ?? '').trim(),
+    consent: formData.get('consent') === 'on',
+  }
+
+  // Honeypot check: pretend success if a bot fills the hidden field
+  if (values.website) {
+    return { status: 'success', errors: {}, values }
+  }
+
+  const errors = {}
+  if (!values.name) errors.name = 'Please enter your name.'
+  if (!values.email) errors.email = 'Please enter your work email.'
+  if (!values.organization) errors.organization = 'Please enter your company or organization.'
+  if (!values.service) errors.service = 'Please select a service of interest.'
+  if (!values.summary) errors.summary = 'Please enter a brief project summary.'
+  if (!values.consent) errors.consent = 'Please confirm consent so we can reply.'
+
+  if (Object.keys(errors).length > 0) {
+    return {
+      status: 'error',
+      message: 'Please check the highlighted fields and try again.',
+      errors,
+      values,
+    }
+  }
+
+  try {
+    const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+    const response = await fetch(`${apiBase}/api/contact`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: values.name,
+        email: values.email,
+        organization: values.organization,
+        service: values.service,
+        subcategory: values.subcategory,
+        summary: values.summary,
+        timeline: values.timeline,
+      }),
+    })
+
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) {
+      return {
+        status: 'error',
+        message: data.message || 'Could not send your inquiry. Please try again.',
+        errors: data.errors ?? {},
+        values,
+      }
+    }
+
+    return { status: 'success', errors: {}, values }
+  } catch (err) {
+    return {
+      status: 'error',
+      message: err?.message || 'Network error while sending your inquiry.',
+      errors: {},
+      values,
+    }
+  }
+}
 
 function Field({ id, label, error, optional, children }) {
   return (
@@ -27,8 +98,8 @@ function Field({ id, label, error, optional, children }) {
 }
 
 export function ContactForm({ defaultService }) {
-  const [state, action, pending] = useActionState(submitInquiry, initial)
-  const [serviceSlug, setServiceSlug] = useState(state.values.service ?? defaultService)
+  const [state, action, pending] = useActionState(postContactInquiry, initial)
+  const [serviceSlug, setServiceSlug] = useState(state.values.service ?? defaultService ?? '')
   const service = services.find((item) => item.slug === serviceSlug)
   const { errors, values } = state
   const successRef = useRef(null)
