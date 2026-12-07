@@ -36,7 +36,7 @@ export function SiteHeader() {
   const solid = scrolled || mega || mobile
   const linkClass = (href) =>
     cn(
-      'rounded-lg px-4 py-2 text-base transition-colors duration-300',
+      'rounded-lg px-4 py-2 text-base whitespace-nowrap transition-colors duration-300',
       solid ? 'hover:bg-foreground/5' : 'hover:bg-background/15',
       pathname.startsWith(href) ? 'opacity-100' : 'opacity-70 hover:opacity-100',
     )
@@ -49,9 +49,14 @@ export function SiteHeader() {
         solid ? 'bg-background/85 text-foreground backdrop-blur-xl' : 'text-background',
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-6">
-        <Link to="/" onClick={close} aria-label="Sofsure home" className="mr-4 rounded-lg">
-          <Logo variant={solid ? 'light' : 'dark'} />
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-6">
+        <Link
+          to="/"
+          onClick={close}
+          aria-label="Sofsure home"
+          className="mr-4 inline-flex shrink-0 items-center self-center rounded-lg"
+        >
+          <Logo variant={solid ? 'light' : 'dark'} className="scale-110 origin-left md:scale-125" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center lg:flex">
@@ -81,7 +86,7 @@ export function SiteHeader() {
             to="/contact"
             onClick={close}
             className={cn(
-              'hidden h-10 items-center rounded-lg px-4 text-sm font-medium transition-colors duration-300 sm:inline-flex',
+              'hidden h-10 items-center whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-colors duration-300 sm:inline-flex',
               solid
                 ? 'bg-foreground text-background hover:bg-foreground/85'
                 : 'bg-card text-foreground hover:bg-card/85',
