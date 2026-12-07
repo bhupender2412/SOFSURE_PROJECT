@@ -1,6 +1,6 @@
 import { ArrowRight, ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { CtaLink } from '@/components/cta-link'
 import { Image } from '@/components/image'
 import { Logo, LogoMark } from '@/components/logo'
@@ -188,6 +188,8 @@ function BackToTopButton() {
 }
 
 export function SiteFooter() {
+  const { pathname } = useLocation()
+  const showCtaBanner = pathname !== '/contact'
   const gridRef = useRef(null)
   const bottomLogoRef = useRef(null)
   const [inView, setInView] = useState(false)
@@ -257,22 +259,24 @@ export function SiteFooter() {
   return (
     <>
       <footer>
-        <section className="relative isolate overflow-hidden bg-ink text-background">
-          <Image src={toneImage.blue} alt="" fill sizes="100vw" className="-z-10 object-cover" />
-          <div className="dot-grid absolute inset-0 -z-10" aria-hidden="true" />
-          <Reveal className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-28 text-center md:py-40">
-            <p className="font-mono text-xs uppercase tracking-widest text-background/80">Start a conversation</p>
-            <h2 className="max-w-3xl text-balance text-4xl font-medium tracking-tight md:text-6xl">
-              Have a challenge worth solving? Let&apos;s build something intelligent.
-            </h2>
-            <MagneticWrap>
-              <CtaLink href="/contact" variant="light">
-                Let&apos;s talk
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </CtaLink>
-            </MagneticWrap>
-          </Reveal>
-        </section>
+        {showCtaBanner && (
+          <section className="relative isolate overflow-hidden bg-ink text-background">
+            <Image src={toneImage.blue} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+            <div className="dot-grid absolute inset-0 -z-10" aria-hidden="true" />
+            <Reveal className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-28 text-center md:py-40">
+              <p className="font-mono text-xs uppercase tracking-widest text-background/80">Start a conversation</p>
+              <h2 className="max-w-3xl text-balance text-4xl font-medium tracking-tight md:text-6xl">
+                Have a challenge worth solving? Let&apos;s build something intelligent.
+              </h2>
+              <MagneticWrap>
+                <CtaLink href="/contact" variant="light">
+                  Let&apos;s talk
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </CtaLink>
+              </MagneticWrap>
+            </Reveal>
+          </section>
+        )}
 
         <div ref={gridRef} className="mx-auto w-full max-w-7xl px-6 pt-16 md:px-10">
           <div className="grid gap-12 md:grid-cols-[1.15fr_1.6fr_0.9fr_1.35fr] md:gap-12">
