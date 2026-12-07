@@ -50,6 +50,8 @@
   --animate-progress: progress 7s linear forwards;
   --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
   --animate-nudge: nudge 1.8s ease-in-out infinite;
+  --animate-footer-glow: footer-glow 9s ease-in-out infinite;
+  --animate-footer-logo-drift: footer-logo-drift 8s ease-in-out infinite;
 }
 
 :root {
@@ -184,6 +186,28 @@
     transform: translateY(6px);
   }
 }
+@keyframes footer-glow {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 0.65;
+  }
+}
+@keyframes footer-logo-drift {
+  0%,
+  100% {
+    transform: translateX(-6px);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 0.28;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -199,7 +223,9 @@
   .animate-float,
   .animate-progress,
   .animate-pulse-ring,
-  .animate-nudge {
+  .animate-nudge,
+  .animate-footer-glow,
+  .animate-footer-logo-drift {
     animation: none !important;
   }
   .animate-progress {
