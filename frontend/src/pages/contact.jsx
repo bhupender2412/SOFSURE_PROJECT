@@ -56,11 +56,11 @@ export default function ContactPage() {
               <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Direct reach</p>
               <div className="flex flex-col gap-3 text-sm">
                 <a
-                  href="mailto:info.sofsure@gmail.com"
+                  href="mailto:hello@sofsure.com"
                   className="inline-flex items-center gap-2.5 font-medium text-foreground/90 transition-colors hover:text-foreground hover:underline"
                 >
                   <Mail className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  info.sofsure@gmail.com
+                  hello@sofsure.com
                 </a>
                 <p className="inline-flex items-start gap-2.5 leading-relaxed text-muted-foreground">
                   <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

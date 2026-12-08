@@ -250,7 +250,7 @@ export function SiteFooter() {
 
   const handleCopyEmail = async (event) => {
     event.preventDefault()
-    const email = 'info.sofsure@gmail.com'
+    const email = 'hello@sofsure.com'
     try {
       await navigator.clipboard.writeText(email)
       setCopied(true)
