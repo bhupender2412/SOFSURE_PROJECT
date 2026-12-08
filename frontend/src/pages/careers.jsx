@@ -1,5 +1,5 @@
-import { ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock, IndianRupee, MapPin, Upload, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock, IndianRupee, MapPin, Search, Upload, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { CtaLink } from '@/components/cta-link'
 import { PageHero, SectionHeading } from '@/components/page-hero'
@@ -13,15 +13,35 @@ const metadata = {
 }
 
 const initialForm = {
-  name: '',
+  full_name: '',
   email: '',
   phone: '',
-  portfolio: '',
-  note: '',
+  portfolio_url: '',
+  introduction: '',
+  consent: false,
   resume: null,
 }
 
-function RoleModal({ role, onClose }) {
+function normalizeRole(role, index) {
+  return {
+    id: role.id ?? index + 1,
+    title: role.title,
+    status: role.status || role.employment_type || 'Open role',
+    stipend: role.stipend || role.employment_type || 'Competitive',
+    duration: role.duration || role.work_mode || 'Flexible',
+    location: role.location || 'Panchkula / Hybrid',
+    department: role.department || 'General',
+    work_mode: role.work_mode || role.location || '',
+    overview: role.overview || role.description || '',
+    requirements: Array.isArray(role.requirements)
+      ? role.requirements
+      : role.requirements
+        ? [role.requirements]
+        : [],
+  }
+}
+
+function RoleModal({ role, apiBase, onClose }) {
   const closeBtnRef = useRef(null)
   const [form, setForm] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
@@ -52,40 +72,84 @@ function RoleModal({ role, onClose }) {
   if (!role) return null
 
   const handleChange = (field) => (event) => {
-    setForm((prev) => ({ ...prev, [field]: event.target.value }))
+    const value = field === 'consent' ? event.target.checked : event.target.value
+    setForm((prev) => ({ ...prev, [field]: value }))
   }
 
   const handleFile = (event) => {
     const file = event.target.files?.[0] ?? null
+    if (!file) {
+      setForm((prev) => ({ ...prev, resume: null }))
+      return
+    }
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')
+    const maxBytes = 5 * 1024 * 1024
+    if (!isPdf) {
+      setError('Please upload your resume as a PDF file.')
+      event.target.value = ''
+      return
+    }
+    if (file.size > maxBytes) {
+      setError('Resume file must be 5 MB or smaller.')
+      event.target.value = ''
+      return
+    }
+    setError('')
     setForm((prev) => ({ ...prev, resume: file }))
   }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+
+    const trimmedName = form.full_name.trim()
+    const trimmedEmail = form.email.trim()
+    const trimmedPhone = form.phone.trim()
+
+    if (trimmedName.length < 2) {
+      setError('Please enter your full name.')
+      return
+    }
+    if (!trimmedEmail || !trimmedEmail.includes('@')) {
+      setError('Please enter a valid email address.')
+      return
+    }
+    if (trimmedPhone.length < 5 || trimmedPhone.length > 10) {
+      setError('Please enter a phone number between 5 and 10 characters.')
+      return
+    }
+    if (!form.resume) {
+      setError('Please attach your resume as a PDF.')
+      return
+    }
+    if (!form.consent) {
+      setError('Please confirm consent so Sofsure can review your application.')
+      return
+    }
+
     setSubmitting(true)
     setError('')
 
     try {
       const payload = new FormData()
-      payload.append('role', role.title)
-      payload.append('name', form.name)
-      payload.append('email', form.email)
-      payload.append('phone', form.phone)
-      payload.append('portfolio', form.portfolio)
-      payload.append('note', form.note)
-      if (form.resume) {
-        payload.append('resume', form.resume)
+      payload.append('full_name', trimmedName)
+      payload.append('email', trimmedEmail)
+      payload.append('phone', trimmedPhone)
+      if (form.portfolio_url.trim()) {
+        payload.append('portfolio_url', form.portfolio_url.trim())
       }
+      if (form.introduction.trim()) {
+        payload.append('introduction', form.introduction.trim())
+      }
+      payload.append('resume', form.resume)
 
-      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-      const response = await fetch(`${apiBase}/api/careers/apply`, {
+      const response = await fetch(`${apiBase}/public/jobs/${role.id}/apply`, {
         method: 'POST',
         body: payload,
       })
 
+      const data = await response.json().catch(() => ({}))
       if (!response.ok) {
-        const data = await response.json().catch(() => ({}))
-        throw new Error(data.message || 'Failed to submit application. Please try again.')
+        throw new Error(data.detail || data.message || 'Failed to submit application. Please try again.')
       }
 
       setSubmitted(true)
@@ -155,21 +219,25 @@ function RoleModal({ role, onClose }) {
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">{role.overview}</p>
+          {role.overview && (
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">{role.overview}</p>
+          )}
 
-          <div className="mt-6">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Requirements</h3>
-            <ul className="mt-3 flex flex-col gap-2.5">
-              {role.requirements.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed">
-                  <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border bg-muted">
-                    <Check className="size-3" aria-hidden="true" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {role.requirements.length > 0 && (
+            <div className="mt-6">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Requirements</h3>
+              <ul className="mt-3 flex flex-col gap-2.5">
+                {role.requirements.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm leading-relaxed">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border bg-muted">
+                      <Check className="size-3" aria-hidden="true" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div className="mt-7 border-t pt-6">
             {submitted ? (
@@ -179,7 +247,7 @@ function RoleModal({ role, onClose }) {
                   <span>Application received for {role.title}</span>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Thank you, {form.name}. Our team will review your profile and reach out at{' '}
+                  Thank you, {form.full_name}. Our team will review your profile and reach out at{' '}
                   <span className="font-medium text-foreground">{form.email}</span>.
                 </p>
                 <button
@@ -191,10 +259,15 @@ function RoleModal({ role, onClose }) {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Apply for this role
-                </h3>
+              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+                <div className="flex flex-col gap-0.5">
+                  <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    Apply for this role
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    Fill in your details and attach your resume as a PDF.
+                  </p>
+                </div>
 
                 {error && (
                   <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600">
@@ -207,9 +280,10 @@ function RoleModal({ role, onClose }) {
                     <span className="font-medium">Full name *</span>
                     <input
                       type="text"
+                      name="full_name"
                       required
-                      value={form.name}
-                      onChange={handleChange('name')}
+                      value={form.full_name}
+                      onChange={handleChange('full_name')}
                       placeholder="Your name"
                       className="h-10 rounded-lg border bg-background px-3.5 text-sm outline-none transition-colors focus:border-foreground"
                     />
@@ -219,6 +293,7 @@ function RoleModal({ role, onClose }) {
                     <span className="font-medium">Email *</span>
                     <input
                       type="email"
+                      name="email"
                       required
                       value={form.email}
                       onChange={handleChange('email')}
@@ -233,7 +308,9 @@ function RoleModal({ role, onClose }) {
                     <span className="font-medium">Phone number *</span>
                     <input
                       type="tel"
+                      name="phone"
                       required
+                      maxLength={10}
                       value={form.phone}
                       onChange={handleChange('phone')}
                       placeholder="+91 98765 43210"
@@ -242,16 +319,32 @@ function RoleModal({ role, onClose }) {
                   </label>
 
                   <label className="flex flex-col gap-1.5 text-sm">
-                    <span className="font-medium">GitHub / Portfolio URL</span>
+                    <span className="flex items-baseline justify-between font-medium">
+                      <span>LinkedIn / Portfolio</span>
+                      <span className="text-xs font-normal text-muted-foreground">(optional)</span>
+                    </span>
                     <input
                       type="url"
-                      value={form.portfolio}
-                      onChange={handleChange('portfolio')}
-                      placeholder="https://github.com/username"
+                      name="portfolio_url"
+                      value={form.portfolio_url}
+                      onChange={handleChange('portfolio_url')}
+                      placeholder="https://"
                       className="h-10 rounded-lg border bg-background px-3.5 text-sm outline-none transition-colors focus:border-foreground"
                     />
                   </label>
                 </div>
+
+                <label className="flex flex-col gap-1.5 text-sm">
+                  <span className="font-medium">Short introduction</span>
+                  <textarea
+                    name="introduction"
+                    rows={3}
+                    value={form.introduction}
+                    onChange={handleChange('introduction')}
+                    placeholder="Why are you interested in this role?"
+                    className="rounded-lg border bg-background p-3.5 text-sm outline-none transition-colors focus:border-foreground"
+                  />
+                </label>
 
                 <label className="flex flex-col gap-1.5 text-sm">
                   <span className="font-medium">Resume (PDF) *</span>
@@ -259,23 +352,26 @@ function RoleModal({ role, onClose }) {
                     <Upload className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <input
                       type="file"
+                      name="resume"
                       accept=".pdf,application/pdf"
                       required
                       onChange={handleFile}
                       className="w-full text-xs text-muted-foreground file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1.5 file:font-mono file:text-xs file:font-medium file:text-foreground hover:file:bg-muted/80"
                     />
                   </div>
+                  <span className="text-xs text-muted-foreground">PDF only · Maximum 5 MB</span>
                 </label>
 
-                <label className="flex flex-col gap-1.5 text-sm">
-                  <span className="font-medium">What have you built recently?</span>
-                  <textarea
-                    rows={3}
-                    value={form.note}
-                    onChange={handleChange('note')}
-                    placeholder="Briefly share relevant projects, stack, or availability..."
-                    className="rounded-lg border bg-background p-3.5 text-sm outline-none transition-colors focus:border-foreground"
+                <label className="flex items-start gap-2.5 text-xs leading-relaxed text-muted-foreground">
+                  <input
+                    type="checkbox"
+                    checked={form.consent}
+                    onChange={handleChange('consent')}
+                    className="mt-0.5 size-4 accent-foreground"
                   />
+                  <span>
+                    I agree that Sofsure may review the information I provide for this application.
+                  </span>
                 </label>
 
                 <div className="flex items-center justify-end gap-3 pt-1">
@@ -308,7 +404,64 @@ function RoleModal({ role, onClose }) {
 
 export default function CareersPage() {
   usePageMeta(metadata)
+  const fallbackRoles = useMemo(() => roleAreas.map(normalizeRole), [])
+  const [roles, setRoles] = useState(fallbackRoles)
   const [selectedRole, setSelectedRole] = useState(null)
+  const [search, setSearch] = useState('')
+  const [department, setDepartment] = useState('')
+  const [workMode, setWorkMode] = useState('')
+
+  const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
+  useEffect(() => {
+    let active = true
+    async function fetchRoles() {
+      try {
+        const params = new URLSearchParams()
+        if (search.trim()) params.set('search', search.trim())
+        if (department) params.set('department', department)
+        if (workMode) params.set('work_mode', workMode)
+        const queryString = params.toString()
+        const url = `${apiBase}/public/jobs/${queryString ? `?${queryString}` : ''}`
+
+        const response = await fetch(url)
+        if (!response.ok) return
+        const data = await response.json()
+        if (active && Array.isArray(data.items) && data.items.length > 0) {
+          setRoles(data.items.map(normalizeRole))
+        }
+      } catch {
+        // Keep local roleAreas when backend is offline
+      }
+    }
+    fetchRoles()
+    return () => {
+      active = false
+    }
+  }, [apiBase, search, department, workMode])
+
+  const departments = useMemo(
+    () => Array.from(new Set(roles.map((r) => r.department).filter(Boolean))),
+    [roles],
+  )
+  const workModes = useMemo(
+    () => Array.from(new Set(roles.map((r) => r.work_mode).filter(Boolean))),
+    [roles],
+  )
+
+  const visibleRoles = useMemo(() => {
+    return roles.filter((role) => {
+      const q = search.trim().toLowerCase()
+      const matchesSearch =
+        !q ||
+        role.title.toLowerCase().includes(q) ||
+        role.overview.toLowerCase().includes(q) ||
+        role.requirements.some((req) => req.toLowerCase().includes(q))
+      const matchesDept = !department || role.department === department
+      const matchesMode = !workMode || role.work_mode === workMode
+      return matchesSearch && matchesDept && matchesMode
+    })
+  }, [roles, search, department, workMode])
 
   return (
     <>
@@ -326,13 +479,58 @@ export default function CareersPage() {
         <Reveal>
           <SectionHeading
             label="Role areas"
-            title="Where people contribute"
+            title="Open Positions"
             text="Select any discipline below to view requirements, stipend details, and apply directly."
           />
         </Reveal>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {roleAreas.map((role, index) => (
-            <li key={role.title}>
+
+        <div className="mt-8 grid gap-3 sm:grid-cols-[1fr_200px_180px]">
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search roles or skills..."
+              className="h-11 w-full rounded-xl border bg-card pr-4 pl-10 text-sm outline-none transition-colors focus:border-foreground"
+            />
+          </div>
+
+          <select
+            value={department}
+            onChange={(event) => setDepartment(event.target.value)}
+            aria-label="Filter by team"
+            className="h-11 rounded-xl border bg-card px-3.5 text-sm outline-none transition-colors focus:border-foreground"
+          >
+            <option value="">All teams</option>
+            {departments.map((dept) => (
+              <option key={dept} value={dept}>
+                {dept}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={workMode}
+            onChange={(event) => setWorkMode(event.target.value)}
+            aria-label="Filter by mode"
+            className="h-11 rounded-xl border bg-card px-3.5 text-sm outline-none transition-colors focus:border-foreground"
+          >
+            <option value="">All modes</option>
+            {workModes.map((mode) => (
+              <option key={mode} value={mode}>
+                {mode}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleRoles.map((role, index) => (
+            <li key={role.id ?? role.title}>
               <Reveal delay={(index % 3) * 90} className="h-full">
                 <button
                   type="button"
@@ -391,7 +589,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <RoleModal role={selectedRole} onClose={() => setSelectedRole(null)} />
+      <RoleModal role={selectedRole} apiBase={apiBase} onClose={() => setSelectedRole(null)} />
     </>
   )
 }
