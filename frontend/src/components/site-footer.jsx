@@ -390,7 +390,7 @@ export function SiteFooter() {
                     title="Click to copy email"
                     className="group inline-flex items-center gap-1.5 text-left transition-colors duration-300 hover:text-foreground hover:underline"
                   >
-                    <span>info.sofsure@gmail.com</span>
+                    <span>hello@sofsure.com</span>
                     <Copy
                       aria-hidden="true"
                       className="size-3.5 text-muted-foreground opacity-60 transition-opacity group-hover:opacity-100"
