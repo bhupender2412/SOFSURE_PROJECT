@@ -1,11 +1,11 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, Clock, Lightbulb, X } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Check, Clock, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { ServiceIcon } from '@/components/service-icon'
-import { getService, insightDetails, insightTopics, services, toneText } from '@/lib/site'
+import { getService, insightDetails, insightTopics, toneText } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { usePageMeta } from '@/lib/use-page-meta'
 
@@ -135,215 +135,9 @@ function TopicModal({ topic, onClose }) {
   )
 }
 
-const initialSuggestion = {
-  topic: '',
-  service: services[0]?.slug ?? 'ai-model',
-  email: '',
-  context: '',
-}
-
-function SuggestTopicModal({ open, onClose }) {
-  const closeBtnRef = useRef(null)
-  const [form, setForm] = useState(initialSuggestion)
-  const [submitted, setSubmitted] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [error, setError] = useState('')
-
-  useEffect(() => {
-    if (!open) return
-    setForm(initialSuggestion)
-    setSubmitted(false)
-    setSubmitting(false)
-    setError('')
-
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeBtnRef.current?.focus()
-
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open, onClose])
-
-  if (!open) return null
-
-  const handleChange = (field) => (event) => {
-    setForm((prev) => ({ ...prev, [field]: event.target.value }))
-  }
-
-  const handleSubmit = async (event) => {
-    event.preventDefault()
-    setSubmitting(true)
-    setError('')
-
-    try {
-      const apiBase = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-      const response = await fetch(`${apiBase}/api/insights/suggest`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}))
-        throw new Error(data.message || 'Could not submit topic suggestion.')
-      }
-
-      setSubmitted(true)
-    } catch (err) {
-      setError(err.message || 'Something went wrong while submitting.')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="suggest-topic-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
-    >
-      <div
-        aria-hidden="true"
-        onClick={onClose}
-        className="fixed inset-0 bg-ink/45 backdrop-blur-md transition-opacity"
-      />
-
-      <div className="relative z-10 flex max-h-[88svh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-2xl">
-        <div className="flex items-start justify-between gap-4 border-b px-6 py-5 sm:px-8">
-          <div className="flex flex-col gap-1">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-              <Lightbulb className="size-3.5" aria-hidden="true" />
-              Editorial request
-            </span>
-            <h2 id="suggest-topic-title" className="text-2xl font-medium tracking-tight">
-              Suggest a topic
-            </h2>
-          </div>
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close topic suggestion dialog"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/60 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          >
-            <X className="size-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="overflow-y-auto px-6 py-6 sm:px-8">
-          {submitted ? (
-            <div className="flex flex-col items-start gap-3 rounded-2xl border bg-muted/50 p-5">
-              <div className="inline-flex items-center gap-2 text-base font-medium">
-                <CheckCircle2 className="size-5 text-emerald-600" aria-hidden="true" />
-                <span>Topic suggestion noted</span>
-              </div>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Thanks for sharing <span className="font-medium text-foreground">&ldquo;{form.topic}&rdquo;</span>.
-                Our engineering and editorial team reviews incoming topic ideas as guides are planned.
-              </p>
-              <button
-                type="button"
-                onClick={onClose}
-                className="mt-1 inline-flex h-10 items-center rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
-              >
-                Done
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              {error && (
-                <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-600">
-                  {error}
-                </p>
-              )}
-
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Topic or question *</span>
-                <input
-                  type="text"
-                  required
-                  value={form.topic}
-                  onChange={handleChange('topic')}
-                  placeholder="e.g., Structuring human-in-the-loop approvals for multi-agent ops"
-                  className="h-10 rounded-lg border bg-background px-3.5 text-sm outline-none transition-colors focus:border-foreground"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Related service area</span>
-                <select
-                  value={form.service}
-                  onChange={handleChange('service')}
-                  className="h-10 rounded-lg border bg-background px-3 text-sm outline-none transition-colors focus:border-foreground"
-                >
-                  {services.map((service) => (
-                    <option key={service.slug} value={service.slug}>
-                      {service.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">Email (optional)</span>
-                <input
-                  type="email"
-                  value={form.email}
-                  onChange={handleChange('email')}
-                  placeholder="you@company.com"
-                  className="h-10 rounded-lg border bg-background px-3.5 text-sm outline-none transition-colors focus:border-foreground"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1.5 text-sm">
-                <span className="font-medium">What problem are you working on?</span>
-                <textarea
-                  rows={3}
-                  value={form.context}
-                  onChange={handleChange('context')}
-                  placeholder="Share context, workflows, or specific questions you want addressed..."
-                  className="rounded-lg border bg-background p-3.5 text-sm outline-none transition-colors focus:border-foreground"
-                />
-              </label>
-
-              <div className="flex items-center justify-end gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  disabled={submitting}
-                  className="inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-50"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85 disabled:opacity-50"
-                >
-                  {submitting ? 'Sending...' : 'Send suggestion'}
-                  {!submitting && <ArrowRight className="size-4" aria-hidden="true" />}
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
-      </div>
-    </div>,
-    document.body,
-  )
-}
-
 export default function InsightsPage() {
   usePageMeta(metadata)
   const [selectedTopic, setSelectedTopic] = useState(null)
-  const [suggestOpen, setSuggestOpen] = useState(false)
 
   return (
     <>
@@ -396,29 +190,9 @@ export default function InsightsPage() {
             )
           })}
         </ul>
-
-        <Reveal delay={140} className="mt-14">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border bg-card p-6 shadow-sm sm:flex-row sm:items-center md:p-8">
-            <div className="flex max-w-xl flex-col gap-1.5">
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Editorial request</p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                Have a question you would like us to write about? Tell us what you are working on.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSuggestOpen(true)}
-              className="inline-flex h-11 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
-            >
-              Suggest a topic
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </Reveal>
       </section>
 
       <TopicModal topic={selectedTopic} onClose={() => setSelectedTopic(null)} />
-      <SuggestTopicModal open={suggestOpen} onClose={() => setSuggestOpen(false)} />
     </>
   )
 }
