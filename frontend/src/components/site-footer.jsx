@@ -95,7 +95,7 @@ function SocialLinks() {
   return (
     <div className="mt-auto flex items-center gap-2.5 pt-6">
       <a
-        href="https://www.linkedin.com"
+        href="https://www.linkedin.com/company/sofsure/posts/?feedView=all"
         target="_blank"
         rel="noreferrer"
         aria-label="Sofsure on LinkedIn"
