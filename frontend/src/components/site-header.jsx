@@ -1,4 +1,4 @@
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { ChevronDown, Home, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/logo'
@@ -6,8 +6,8 @@ import { ServiceIcon } from '@/components/service-icon'
 import { navLinks, services } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const headerLinks = navLinks.filter((link) => link.href !== '/contact')
-const mobileCompanyLinks = navLinks
+const headerLinks = navLinks.filter((link) => link.href !== '/contact' && link.href !== '/')
+const mobileCompanyLinks = navLinks.filter((link) => link.href !== '/')
 
 export function SiteHeader() {
   const { pathname } = useLocation()
@@ -39,11 +39,13 @@ export function SiteHeader() {
 
   const solid = scrolled || mega || mobile
 
+  const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+
   const linkClass = (href) =>
     cn(
       'rounded-lg px-4 py-2 text-base whitespace-nowrap transition-colors duration-300',
       solid ? 'hover:bg-foreground/5' : 'hover:bg-background/15',
-      pathname.startsWith(href) ? 'opacity-100' : 'opacity-70 hover:opacity-100',
+      isActive(href) ? 'opacity-100' : 'opacity-70 hover:opacity-100',
     )
 
   return (
@@ -65,6 +67,10 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center justify-self-center lg:flex">
+          <Link to="/" onClick={close} className={cn(linkClass('/'), 'inline-flex items-center gap-1.5')}>
+            <Home className="size-4 shrink-0" aria-hidden="true" />
+            <span>Home</span>
+          </Link>
           <Link to="/about" onClick={close} className={linkClass('/about')}>
             About
           </Link>
@@ -167,6 +173,14 @@ export function SiteHeader() {
             </Link>
           ))}
           <p className="px-2 pb-1 pt-5 font-mono text-xs uppercase tracking-widest text-muted-foreground">Company</p>
+          <Link
+            to="/"
+            onClick={close}
+            className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl hover:bg-muted"
+          >
+            <Home className="size-5 shrink-0" aria-hidden="true" />
+            <span>Home</span>
+          </Link>
           {mobileCompanyLinks.map((link) => (
             <Link
               key={link.href}
