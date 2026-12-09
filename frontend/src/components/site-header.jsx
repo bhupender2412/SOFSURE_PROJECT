@@ -74,17 +74,32 @@ export function SiteHeader() {
           <Link to="/about" onClick={close} className={linkClass('/about')}>
             About
           </Link>
-          <button
-            type="button"
-            aria-expanded={mega}
-            aria-controls="services-menu"
-            onClick={(event) => setMega((open) => (event.detail === 0 ? !open : true))}
+          <div
             onMouseEnter={() => setMega(true)}
-            className={cn(linkClass('/services'), 'inline-flex items-center gap-1')}
+            className="inline-flex items-center"
           >
-            Services
-            <ChevronDown className={cn('size-4 transition-transform duration-300', mega && 'rotate-180')} />
-          </button>
+            <Link
+              to="/services"
+              onClick={close}
+              className={cn(linkClass('/services'), 'pr-1.5')}
+            >
+              Services
+            </Link>
+            <button
+              type="button"
+              aria-expanded={mega}
+              aria-controls="services-menu"
+              aria-label="Toggle services menu"
+              onClick={() => setMega((open) => !open)}
+              className={cn(
+                'rounded-lg py-2 pr-2.5 pl-1 transition-colors duration-300',
+                solid ? 'hover:bg-foreground/5' : 'hover:bg-background/15',
+                isActive('/services') ? 'opacity-100' : 'opacity-70 hover:opacity-100',
+              )}
+            >
+              <ChevronDown className={cn('size-4 transition-transform duration-300', mega && 'rotate-180')} />
+            </button>
+          </div>
           {headerLinks.slice(1).map((link) => (
             <Link key={link.href} to={link.href} onClick={close} className={linkClass(link.href)}>
               {link.label}
@@ -161,6 +176,13 @@ export function SiteHeader() {
       >
         <nav aria-label="Mobile" className="flex flex-col gap-1 px-6 py-6">
           <p className="px-2 pb-1 font-mono text-xs uppercase tracking-widest text-muted-foreground">Services</p>
+          <Link
+            to="/services"
+            onClick={close}
+            className="flex items-center gap-3 rounded-lg px-2 py-3 text-xl font-medium hover:bg-muted"
+          >
+            All Services
+          </Link>
           {services.map((service) => (
             <Link
               key={service.slug}
